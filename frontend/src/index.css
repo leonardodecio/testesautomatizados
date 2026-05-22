@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Cards modernos */
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-slate-200 p-6 transition-all duration-200;
+}
+
+.card:hover {
+  @apply shadow-lg border-slate-300;
+}
+
+/* Botões estilizados */
+.btn {
+  @apply px-4 py-2.5 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-indigo-600 to-indigo-700 text-white focus:ring-indigo-500 shadow-sm;
+}
+
+.btn-primary:hover {
+  @apply from-indigo-700 to-indigo-800 shadow-md;
+}
+
+.btn-secondary {
+  @apply bg-slate-100 text-slate-700 focus:ring-slate-500 border border-slate-300;
+}
+
+.btn-secondary:hover {
+  @apply bg-slate-200;
+}
+
+.btn-success {
+  @apply bg-gradient-to-r from-green-600 to-green-700 text-white focus:ring-green-500 shadow-sm;
+}
+
+.btn-success:hover {
+  @apply from-green-700 to-green-800 shadow-md;
+}
+
+.btn-danger {
+  @apply bg-gradient-to-r from-red-600 to-red-700 text-white focus:ring-red-500 shadow-sm;
+}
+
+.btn-danger:hover {
+  @apply from-red-700 to-red-800 shadow-md;
+}
+
+.btn-ghost {
+  @apply text-slate-700 focus:ring-slate-500;
+}
+
+.btn-ghost:hover {
+  @apply bg-slate-100;
+}
+
+.btn-icon {
+  @apply p-2 rounded-lg transition-colors duration-200 text-slate-600;
+}
+
+.btn-icon:hover {
+  @apply bg-slate-100 text-slate-900;
+}
+
+/* Inputs modernos */
+.input {
+  @apply w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 placeholder-slate-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent shadow-sm;
+}
+
+.input-error {
+  @apply border-red-300 focus:ring-red-500;
+}
+
+/* Badges */
+.badge {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-success {
+  @apply bg-emerald-100 text-emerald-800 border border-emerald-200;
+}
+
+.badge-warning {
+  @apply bg-amber-100 text-amber-800 border border-amber-200;
+}
+
+.badge-danger {
+  @apply bg-red-100 text-red-800 border border-red-200;
+}
+
+.badge-info {
+  @apply bg-blue-100 text-blue-800 border border-blue-200;
+}
+
+.badge-secondary {
+  @apply bg-slate-100 text-slate-700 border border-slate-200;
+}
+
+.badge-primary {
+  @apply bg-indigo-100 text-indigo-800 border border-indigo-200;
+}
+
+/* Tabela moderna */
+.table {
+  @apply w-full text-sm;
+}
+
+.table thead {
+  @apply bg-slate-50 border-y border-slate-200;
+}
+
+.table thead th {
+  @apply px-6 py-3.5 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider;
+}
+
+.table tbody tr {
+  @apply border-b border-slate-100 transition-all duration-150 cursor-pointer;
+}
+
+.table tbody tr:hover {
+  @apply bg-slate-50;
+}
+
+.table tbody tr:last-child {
+  @apply border-b-0;
+}
+
+.table tbody td {
+  @apply px-6 py-4 text-slate-900;
+}
+
+/* Stats Card */
+.stat-card {
+  @apply bg-white rounded-xl p-6 shadow-sm border border-slate-200 transition-all duration-200;
+}
+
+.stat-card:hover {
+  @apply shadow-lg -translate-y-0.5;
+}
+
+/* Navigation */
+.nav-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 transition-all duration-200 font-medium;
+}
+
+.nav-item:hover {
+  @apply bg-slate-100 text-slate-900;
+}
+
+.nav-item.active {
+  @apply bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-sm;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+

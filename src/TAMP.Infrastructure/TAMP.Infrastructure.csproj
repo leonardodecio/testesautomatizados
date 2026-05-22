@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Authors>TAMP Team</Authors>
+    <Company>Your Company</Company>
+    <Product>Test Automation Management Platform</Product>
+    <Description>Infrastructure Layer - Adapters (EF Core, Playwright, etc.)</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TAMP.Application\TAMP.Application.csproj" />
+    <ProjectReference Include="..\TAMP.Domain\TAMP.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Persistence Adapter -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    
+    <!-- Automation Adapter -->
+    <PackageReference Include="Microsoft.Playwright" Version="1.59.0" />
+    
+    <!-- Background Jobs Adapter -->
+    <PackageReference Include="Hangfire.Core" Version="1.8.12" />
+    <PackageReference Include="Hangfire.SqlServer" Version="1.8.12" />
+    
+    <!-- Utilities -->
+    <PackageReference Include="CsvHelper" Version="31.0.4" />
+  </ItemGroup>
+
+</Project>

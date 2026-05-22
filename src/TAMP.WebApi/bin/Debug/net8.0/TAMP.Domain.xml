@@ -1,0 +1,568 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TAMP.Domain</name>
+    </assembly>
+    <members>
+        <member name="T:TAMP.Domain.Entities.Entity">
+            <summary>
+            Base class for all entities in the domain.
+            Follows DDD principles with identity and domain events.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.Entity.Id">
+            <summary>
+            Unique identifier for the entity.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.Entity.DomainEvents">
+            <summary>
+            Domain events raised by this entity.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.Entity.AddDomainEvent(TAMP.Domain.Entities.IDomainEvent)">
+            <summary>
+            Adds a domain event to be published.
+            </summary>
+            <param name="domainEvent">The domain event to add</param>
+        </member>
+        <member name="M:TAMP.Domain.Entities.Entity.ClearDomainEvents">
+            <summary>
+            Clears all domain events.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.Entity.Equals(System.Object)">
+            <summary>
+            Equality comparison based on Id.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.Entity.GetHashCode">
+            <summary>
+            Hash code based on Id.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Entities.IDomainEvent">
+            <summary>
+            Interface for domain events.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.IDomainEvent.OccurredOn">
+            <summary>
+            When the event occurred.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Entities.System">
+            <summary>
+            Represents a system under test (SUT).
+            A system groups related test cases and page objects.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.System.Name">
+            <summary>
+            Name of the system (e.g., "CRM", "E-commerce", "Portal Administrativo").
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.System.Description">
+            <summary>
+            Description of the system's purpose.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.System.BaseUrl">
+            <summary>
+            Base URL of the system (e.g., "https://app.example.com").
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.System.IsActive">
+            <summary>
+            Whether this system is currently active.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.System.Environment">
+            <summary>
+            Environment identifier (e.g., "DEV", "QA", "STAGING", "PROD").
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.System.CreatedAt">
+            <summary>
+            When this system was created.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.System.UpdatedAt">
+            <summary>
+            When this system was last modified.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.System.TestCases">
+            <summary>
+            Test cases associated with this system.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.System.PageObjects">
+            <summary>
+            Page objects associated with this system.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.System.Create(System.String,System.String,System.String,System.String)">
+            <summary>
+            Creates a new system.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.System.Update(System.String,System.String,System.String,System.String)">
+            <summary>
+            Updates system information.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.System.Activate">
+            <summary>
+            Activates the system.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.System.Deactivate">
+            <summary>
+            Deactivates the system.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Entities.TestCase">
+            <summary>
+            Aggregate Root: Represents a test case with multiple test steps.
+            Contains all business logic related to test case management.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.Name">
+            <summary>
+            Name of the test case.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.Description">
+            <summary>
+            Description of what this test case validates.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.SystemId">
+            <summary>
+            ID of the system being tested.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.IsActive">
+            <summary>
+            Whether this test case is active and can be executed.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.IsHeadless">
+            <summary>
+            Whether to run browser in headless mode (without UI).
+            Default: true (headless)
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.TestDataSetId">
+            <summary>
+            Optional test data set for data-driven testing.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.CreatedAt">
+            <summary>
+            When this test case was created.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.UpdatedAt">
+            <summary>
+            When this test case was last updated.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.Steps">
+            <summary>
+            Steps that compose this test case (ordered by sequence).
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestCase.Executions">
+            <summary>
+            Execution history for this test case.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestCase.Create(System.String,System.String,System.Int32,System.Boolean)">
+            <summary>
+            Factory method to create a new test case.
+            Enforces domain validation rules.
+            </summary>
+            <param name="name">Name of the test case</param>
+            <param name="description">Description of what is being tested</param>
+            <param name="systemId">ID of the system under test</param>
+            <param name="isHeadless">Whether to run in headless mode (default: true)</param>
+            <returns>A new TestCase instance</returns>
+            <exception cref="T:TAMP.Domain.Exceptions.DomainException">When validation rules are violated</exception>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestCase.AddStep(TAMP.Domain.Entities.TestStep)">
+            <summary>
+            Adds a step to this test case.
+            Steps are automatically ordered by sequence.
+            </summary>
+            <param name="step">The test step to add</param>
+            <exception cref="T:TAMP.Domain.Exceptions.DomainException">When validation fails</exception>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestCase.RemoveStep(System.Int32)">
+            <summary>
+            Removes a step from this test case.
+            Reorders remaining steps to maintain sequence.
+            </summary>
+            <param name="stepId">ID of the step to remove</param>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestCase.SetTestDataSet(System.Nullable{System.Int32})">
+            <summary>
+            Associates a test data set with this test case for data-driven testing.
+            </summary>
+            <param name="testDataSetId">ID of the test data set</param>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestCase.StartExecution(TAMP.Domain.ValueObjects.ExecutionMode,System.String)">
+            <summary>
+            Starts a new execution of this test case.
+            Creates a TestExecution entity and raises a domain event.
+            </summary>
+            <param name="mode">Execution mode (Headed or Headless)</param>
+            <param name="browserType">Browser to use (chromium, firefox, webkit)</param>
+            <returns>A new TestExecution instance</returns>
+            <exception cref="T:TAMP.Domain.Exceptions.DomainException">When business rules are violated</exception>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestCase.Update(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>
+            Updates test case metadata.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestCase.Deactivate">
+            <summary>
+            Deactivates this test case (soft delete pattern).
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestCase.Activate">
+            <summary>
+            Reactivates a previously deactivated test case.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Entities.TestExecution">
+            <summary>
+            Represents the result of a test case execution.
+            Contains steps results and overall status.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Entities.TestScenario">
+            <summary>
+            Aggregate Root: Represents a test scenario that groups multiple test cases
+            for execution in a specific order.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenario.Name">
+            <summary>
+            Name of the test scenario.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenario.Description">
+            <summary>
+            Description of what this scenario validates.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenario.SystemId">
+            <summary>
+            ID of the system being tested.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenario.IsActive">
+            <summary>
+            Whether this scenario is active.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenario.CreatedAt">
+            <summary>
+            When this scenario was created.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenario.UpdatedAt">
+            <summary>
+            When this scenario was last updated.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenario.TestCases">
+            <summary>
+            Test cases that compose this scenario (ordered by execution order).
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenario.Executions">
+            <summary>
+            Execution history for this scenario.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenario.Create(System.String,System.String,System.Int32)">
+            <summary>
+            Factory method to create a new test scenario.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenario.AddTestCase(System.Int32,System.Int32)">
+            <summary>
+            Adds a test case to this scenario.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenario.RemoveTestCase(System.Int32)">
+            <summary>
+            Removes a test case from this scenario.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenario.ReorderTestCases(System.Collections.Generic.List{System.Int32})">
+            <summary>
+            Reorders test cases in the scenario.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenario.StartExecution">
+            <summary>
+            Starts a new execution of this scenario.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenario.Update(System.String,System.String)">
+            <summary>
+            Updates scenario metadata.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenario.Deactivate">
+            <summary>
+            Deactivates this scenario.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenario.Activate">
+            <summary>
+            Reactivates this scenario.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Entities.TestScenarioExecution">
+            <summary>
+            Entity: Represents an execution of a test scenario.
+            Tracks the execution of all test cases in the scenario.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioExecution.TestScenarioId">
+            <summary>
+            ID of the test scenario being executed.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioExecution.Status">
+            <summary>
+            Current status of the execution.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioExecution.StartedAt">
+            <summary>
+            When the execution started.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioExecution.CompletedAt">
+            <summary>
+            When the execution completed (if finished).
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioExecution.ErrorMessage">
+            <summary>
+            Error message if execution failed.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioExecution.ExecutedTestCaseIds">
+            <summary>
+            IDs of test cases that have been executed.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenarioExecution.Create(System.Int32)">
+            <summary>
+            Factory method to create a new scenario execution.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenarioExecution.Start">
+            <summary>
+            Marks the execution as started.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenarioExecution.RecordTestCaseExecution(System.Int32)">
+            <summary>
+            Records that a test case has been executed.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenarioExecution.Complete">
+            <summary>
+            Marks the execution as completed successfully.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenarioExecution.Fail(System.String)">
+            <summary>
+            Marks the execution as failed.
+            Business Rule: Scenario stops immediately on first test case failure.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Entities.TestScenarioTestCase">
+            <summary>
+            Entity: Represents the association between a test scenario and a test case.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioTestCase.TestScenarioId">
+            <summary>
+            ID of the test scenario.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioTestCase.TestCaseId">
+            <summary>
+            ID of the test case.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioTestCase.ExecutionOrder">
+            <summary>
+            Order in which this test case should be executed within the scenario.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioTestCase.CreatedAt">
+            <summary>
+            When this association was created.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioTestCase.TestCase">
+            <summary>
+            Navigation property to the test case.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestScenarioTestCase.TestScenario">
+            <summary>
+            Navigation property to the test scenario.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenarioTestCase.Create(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Factory method to create a new association.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestScenarioTestCase.SetExecutionOrder(System.Int32)">
+            <summary>
+            Updates the execution order.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Entities.TestStep">
+            <summary>
+            Represents a single step in a test case.
+            Each step executes one action on a specific element.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestStep.TestCaseId">
+            <summary>
+            ID of the test case this step belongs to.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestStep.ElementId">
+            <summary>
+            ID of the element this step interacts with.
+            Null if this is a navigation or custom script step.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestStep.ActionTypeId">
+            <summary>
+            ID of the action to perform (Click, Fill, Navigate, etc.).
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestStep.CompositeActionId">
+            <summary>
+            ID of a composite action if this step executes a reusable sequence.
+            Mutually exclusive with ElementId and ActionTypeId.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestStep.SequenceOrder">
+            <summary>
+            Order in which this step executes within the test case.
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestStep.Parameters">
+            <summary>
+            Parameters for this step (JSON serialized).
+            Examples: { "value": "admin" } for Fill, { "url": "/login" } for Navigate
+            </summary>
+        </member>
+        <member name="P:TAMP.Domain.Entities.TestStep.Description">
+            <summary>
+            Optional description for documentation purposes.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestStep.Create(System.Int32,System.Nullable{System.Int32},System.Int32,System.String,System.String)">
+            <summary>
+            Factory method to create a new test step.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestStep.CreateComposite(System.Int32,System.Int32,System.String)">
+            <summary>
+            Factory method to create a composite action step.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestStep.SetSequenceOrder(System.Int32)">
+            <summary>
+            Sets the sequence order for this step.
+            Called internally by TestCase when managing step order.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestStep.UpdateSequenceOrder(System.Int32)">
+            <summary>
+            Updates the sequence order for this step.
+            Used for reordering steps in a test case.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestStep.UpdateParameters(System.String)">
+            <summary>
+            Updates step parameters.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestStep.UpdateDescription(System.String)">
+            <summary>
+            Updates step description.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestStep.UpdateActionTypeId(System.Int32)">
+            <summary>
+            Updates action type ID.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.Entities.TestStep.UpdateElementId(System.Nullable{System.Int32})">
+            <summary>
+            Updates element ID.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Exceptions.DomainException">
+            <summary>
+            Exception thrown when a domain rule is violated.
+            Used to enforce business rules and invariants.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.Exceptions.ElementNotFoundException">
+            <summary>
+            Exception thrown when an element cannot be found during test execution.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.ValueObjects.ExecutionMode">
+            <summary>
+            Value Object representing test execution mode.
+            Determines how the test runs and what evidence is captured.
+            </summary>
+        </member>
+        <member name="F:TAMP.Domain.ValueObjects.ExecutionMode.Headed">
+            <summary>
+            Runs with visible browser (headed mode).
+            Captures screenshots at each step.
+            Slower but provides rich visual evidence.
+            </summary>
+        </member>
+        <member name="F:TAMP.Domain.ValueObjects.ExecutionMode.Headless">
+            <summary>
+            Runs without visible browser (headless mode).
+            Captures only logs.
+            Faster for CI/CD and regression suites.
+            </summary>
+        </member>
+        <member name="T:TAMP.Domain.ValueObjects.ValueObject">
+            <summary>
+            Base class for Value Objects.
+            Value Objects are immutable and equality is based on their values, not identity.
+            </summary>
+        </member>
+        <member name="M:TAMP.Domain.ValueObjects.ValueObject.GetEqualityComponents">
+            <summary>
+            Returns the components used for equality comparison.
+            </summary>
+        </member>
+    </members>
+</doc>

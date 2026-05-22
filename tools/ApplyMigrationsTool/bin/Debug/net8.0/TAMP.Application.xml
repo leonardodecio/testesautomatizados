@@ -1,0 +1,187 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TAMP.Application</name>
+    </assembly>
+    <members>
+        <member name="T:TAMP.Application.Ports.Output.IEvidenceCollector">
+            <summary>
+            Port for evidence collection (screenshots, logs).
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.IEvidenceCollector.CaptureScreenshotAsync(System.Object,TAMP.Domain.Entities.TestStep)">
+            <summary>
+            Captures screenshot evidence.
+            </summary>
+            <param name="page">Browser page (opaque type)</param>
+            <param name="step">Test step being captured</param>
+            <returns>Evidence entity</returns>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.IEvidenceCollector.CaptureLogAsync(System.String,TAMP.Domain.Entities.TestStep)">
+            <summary>
+            Captures log evidence.
+            </summary>
+            <param name="logData">Log data in JSON format</param>
+            <param name="step">Test step</param>
+            <returns>Evidence entity</returns>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.IEvidenceCollector.SaveAsync(TAMP.Domain.Entities.Evidence,System.Threading.CancellationToken)">
+            <summary>
+            Saves evidence to storage (file system or database).
+            </summary>
+        </member>
+        <member name="T:TAMP.Application.Ports.Output.INotificationService">
+            <summary>
+            Port for real-time notifications (SignalR).
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.INotificationService.NotifyExecutionStartedAsync(System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Notifies clients about test execution start.
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.INotificationService.NotifyStepCompletedAsync(System.Int32,System.Int32,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Notifies clients about test step completion.
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.INotificationService.NotifyExecutionCompletedAsync(System.Int32,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Notifies clients about test execution completion.
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.INotificationService.NotifyProgressAsync(System.Int32,System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Notifies clients about progress update.
+            </summary>
+        </member>
+        <member name="T:TAMP.Application.Ports.Output.IPageObjectRepository">
+            <summary>
+            Port for page object persistence.
+            </summary>
+        </member>
+        <member name="T:TAMP.Application.Ports.Output.ITestExecutor">
+            <summary>
+            Port (Secondary Port - Output) for test execution via automation engine.
+            Abstracts the automation library (Playwright), allowing it to be swapped without changing domain logic.
+            Implementation: PlaywrightTestExecutor in TAMP.Infrastructure.
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestExecutor.ExecuteAsync(TAMP.Domain.Entities.TestCase,TAMP.Domain.ValueObjects.ExecutionMode,System.Threading.CancellationToken)">
+            <summary>
+            Executes a complete test case.
+            </summary>
+            <param name="testCase">Test case to execute</param>
+            <param name="mode">Execution mode (Headed or Headless)</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Test execution with results</returns>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestExecutor.ExecuteStepAsync(TAMP.Domain.Entities.TestStep,System.Object,System.Threading.CancellationToken)">
+            <summary>
+            Executes a single test step.
+            </summary>
+            <param name="step">Step to execute</param>
+            <param name="browserContext">Browser context (opaque type - implementation specific)</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Step result</returns>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestExecutor.IsReadyAsync(System.Threading.CancellationToken)">
+            <summary>
+            Validates if the automation engine is ready.
+            </summary>
+        </member>
+        <member name="T:TAMP.Application.Ports.Output.ITestRepository">
+            <summary>
+            Port (Secondary Port - Output) for test case persistence.
+            Abstracts data access, allowing the domain to remain independent of database technology.
+            Implementation: TestRepository in TAMP.Infrastructure using EF Core.
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestRepository.GetByIdAsync(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets a test case by ID including its steps and related entities.
+            </summary>
+            <param name="id">Test case ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Test case or null if not found</returns>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestRepository.GetBySystemAsync(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets all test cases for a specific system.
+            </summary>
+            <param name="systemId">System ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>List of test cases</returns>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestRepository.GetAllActiveAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all active test cases.
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestRepository.SaveAsync(TAMP.Domain.Entities.TestCase,System.Threading.CancellationToken)">
+            <summary>
+            Saves a test case (insert or update).
+            </summary>
+            <param name="testCase">Test case to save</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Saved test case with generated ID</returns>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestRepository.DeleteAsync(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Deletes a test case (hard delete).
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestRepository.ExistsAsync(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Checks if a test case exists.
+            </summary>
+        </member>
+        <member name="T:TAMP.Application.UseCases.AddTestStepUseCase">
+            <summary>
+            Use Case: Add a step to a test case.
+            </summary>
+        </member>
+        <member name="T:TAMP.Application.UseCases.CreateTestCaseUseCase">
+            <summary>
+            Use Case: Create a new test case.
+            Validates input and delegates to domain entity factory methods.
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.UseCases.CreateTestCaseUseCase.ExecuteAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new test case.
+            </summary>
+            <param name="name">Test case name</param>
+            <param name="description">Test case description</param>
+            <param name="systemId">System ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Created test case</returns>
+        </member>
+        <member name="T:TAMP.Application.UseCases.ExecuteTestUseCase">
+            <summary>
+            Use Case: Execute a test case.
+            Primary Port (Input) - Application Service following Clean Architecture.
+            Orchestrates test execution using secondary ports (ITestExecutor, IEvidenceCollector, INotificationService).
+            </summary>
+        </member>
+        <member name="M:TAMP.Application.UseCases.ExecuteTestUseCase.ExecuteAsync(System.Int32,TAMP.Domain.ValueObjects.ExecutionMode,System.Threading.CancellationToken)">
+            <summary>
+            Executes a test case and returns the execution result.
+            </summary>
+            <param name="testCaseId">Test case ID</param>
+            <param name="mode">Execution mode (Headed or Headless)</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Test execution with results and evidence</returns>
+        </member>
+        <member name="T:TAMP.Application.UseCases.GetTestCasesUseCase">
+            <summary>
+            Use Case: Get all test cases with optional filters
+            </summary>
+        </member>
+        <member name="T:TAMP.Application.UseCases.ManagePageObjectsUseCase">
+            <summary>
+            Use Case: Manage page objects (CRUD operations).
+            </summary>
+        </member>
+    </members>
+</doc>

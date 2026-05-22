@@ -1,0 +1,50 @@
+flowchart TB
+    subgraph external["🌍 MUNDO EXTERNO"]
+        web["Web UI<br/>(ASP.NET/Blazor)"]
+        api["REST API<br/>(HTTP)"]
+        cli["CLI Tools"]
+        jobs["Background Jobs<br/>(Hangfire)"]
+    end
+    
+    subgraph hexagon["⬡ HEXÁGONO (Application Core)"]
+        direction TB
+        
+        subgraph domain["❤️ DOMAIN LAYER"]
+            entities["Entities<br/>(TestCase, PageObject)"]
+            vos["Value Objects<br/>(SelectorStrategy)"]
+            domainServices["Domain Services<br/>(SelectorResolver)"]
+            events["Domain Events"]
+        end
+        
+        subgraph application["🔌 APPLICATION LAYER"]
+            ports["PORTS<br/>(Interfaces)"]
+            usecases["Use Cases<br/>(ExecuteTest)"]
+            dtos["DTOs"]
+        end
+        
+        domain --> application
+    end
+    
+    subgraph adapters["🔧 ADAPTERS (Infrastructure)"]
+        direction LR
+        db["SQL Server<br/>(EF Core)"]
+        playwright["Playwright<br/>(Automation)"]
+        signalr["SignalR<br/>(Notifications)"]
+        files["File Storage<br/>(Evidence)"]
+    end
+    
+    web -->|"Primary Port<br/>(INPUT)"| ports
+    api -->|"Primary Port<br/>(INPUT)"| ports
+    cli -->|"Primary Port<br/>(INPUT)"| ports
+    jobs -->|"Primary Port<br/>(INPUT)"| ports
+    
+    ports -->|"Secondary Port<br/>(OUTPUT)"| db
+    ports -->|"Secondary Port<br/>(OUTPUT)"| playwright
+    ports -->|"Secondary Port<br/>(OUTPUT)"| signalr
+    ports -->|"Secondary Port<br/>(OUTPUT)"| files
+    
+    style hexagon fill:#f3e5f5,stroke:#7b1fa2,stroke-width:4px
+    style domain fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    style application fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style external fill:#e1f5ff,stroke:#0288d1,stroke-width:2px
+    style adapters fill:#e8f5e9,stroke:#388e3c,stroke-width:2px

@@ -1,0 +1,254 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TAMP.WebApi</name>
+    </assembly>
+    <members>
+        <member name="T:TAMP.WebApi.Controllers.PageObjectsController">
+            <summary>
+            API Controller for Page Object management.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.PageObjectsController.Create(TAMP.WebApi.Controllers.CreatePageObjectRequest)">
+            <summary>
+            Creates a new page object.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.PageObjectsController.GetById(System.Int32)">
+            <summary>
+            Gets a page object by ID.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.PageObjectsController.GetBySystem(System.Int32)">
+            <summary>
+            Gets all page objects for a system.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.PageObjectsController.AddElement(System.Int32,TAMP.WebApi.Controllers.AddElementRequest)">
+            <summary>
+            Adds an element to a page object.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.CreatePageObjectRequest">
+            <summary>
+            Request DTO for creating a page object.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.CreatePageObjectRequest.#ctor(System.Int32,System.String,System.String,System.String)">
+            <summary>
+            Request DTO for creating a page object.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.AddElementRequest">
+            <summary>
+            Request DTO for adding an element.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.AddElementRequest.#ctor(System.String,System.String,TAMP.Domain.Entities.SelectorType,System.String,System.Int32)">
+            <summary>
+            Request DTO for adding an element.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.TestCasesController">
+            <summary>
+            API Controller for Test Case management.
+            Primary Adapter (Input) - HTTP entry point following Hexagonal Architecture.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestCasesController.Create(TAMP.WebApi.Controllers.CreateTestCaseRequest)">
+            <summary>
+            Creates a new test case.
+            </summary>
+            <param name="request">Test case creation request</param>
+            <returns>Created test case</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestCasesController.Update(System.Int32,TAMP.WebApi.Controllers.UpdateTestCaseRequest)">
+            <summary>
+            Updates an existing test case.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestCasesController.AddStep(System.Int32,TAMP.WebApi.Controllers.AddTestStepRequest)">
+            <summary>
+            Adds a step to an existing test case.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestCasesController.UpdateStep(System.Int32,System.Int32,TAMP.WebApi.Controllers.UpdateTestStepRequest)">
+            <summary>
+            Updates an existing test step.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestCasesController.DeleteStep(System.Int32,System.Int32)">
+            <summary>
+            Deletes a test step.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestCasesController.ReorderSteps(System.Int32,TAMP.WebApi.Controllers.ReorderStepsRequest)">
+            <summary>
+            Reorders the steps of a test case.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestCasesController.Execute(System.Int32,TAMP.WebApi.Controllers.ExecuteTestRequest)">
+            <summary>
+            Executes a test case.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestCasesController.GetAll(System.Nullable{System.Int32},System.Nullable{System.Boolean})">
+            <summary>
+            Gets all test cases with optional filters.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestCasesController.GetById(System.Int32)">
+            <summary>
+            Gets a test case by ID with all its steps.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.CreateTestCaseRequest">
+            <summary>
+            Request DTO for creating a test case.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.CreateTestCaseRequest.#ctor(System.String,System.String,System.Int32,System.Boolean)">
+            <summary>
+            Request DTO for creating a test case.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.UpdateTestCaseRequest">
+            <summary>
+            Request DTO for updating a test case.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.UpdateTestCaseRequest.#ctor(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>
+            Request DTO for updating a test case.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.AddTestStepRequest">
+            <summary>
+            Request DTO for adding a test step.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.AddTestStepRequest.#ctor(System.Int32,System.Nullable{System.Int32},System.String,System.String)">
+            <summary>
+            Request DTO for adding a test step.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.UpdateTestStepRequest">
+            <summary>
+            Request DTO for updating a test step.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.UpdateTestStepRequest.#ctor(System.Int32,System.Nullable{System.Int32},System.String,System.String)">
+            <summary>
+            Request DTO for updating a test step.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.ExecuteTestRequest">
+            <summary>
+            Request DTO for executing a test.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.ExecuteTestRequest.#ctor(TAMP.Domain.ValueObjects.ExecutionMode)">
+            <summary>
+            Request DTO for executing a test.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.ReorderStepsRequest">
+            <summary>
+            Request DTO for reordering test steps.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.ReorderStepsRequest.#ctor(System.Collections.Generic.List{System.Int32})">
+            <summary>
+            Request DTO for reordering test steps.
+            </summary>
+        </member>
+        <member name="T:TAMP.WebApi.Controllers.TestScenariosController">
+            <summary>
+            API Controller for Test Scenario management.
+            Primary Adapter (Input) - HTTP entry point following Hexagonal Architecture.
+            </summary>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.GetAll(System.Nullable{System.Int32},System.Boolean)">
+            <summary>
+            Get all test scenarios with optional filters.
+            </summary>
+            <param name="systemId">Optional filter by system</param>
+            <param name="activeOnly">Optional filter active scenarios only</param>
+            <returns>List of test scenarios</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.GetById(System.Int32)">
+            <summary>
+            Get a specific test scenario by ID.
+            </summary>
+            <param name="id">Scenario ID</param>
+            <returns>Test scenario details</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.Create(TAMP.WebApi.Controllers.CreateTestScenarioRequest)">
+            <summary>
+            Create a new test scenario.
+            </summary>
+            <param name="request">Scenario creation request</param>
+            <returns>Created scenario</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.Update(System.Int32,TAMP.WebApi.Controllers.UpdateTestScenarioRequest)">
+            <summary>
+            Update an existing test scenario.
+            </summary>
+            <param name="id">Scenario ID</param>
+            <param name="request">Update request</param>
+            <returns>Updated scenario</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.AddTestCase(System.Int32,TAMP.WebApi.Controllers.AddTestCaseToScenarioRequest)">
+            <summary>
+            Add a test case to a scenario.
+            </summary>
+            <param name="id">Scenario ID</param>
+            <param name="request">Request containing test case ID and optional execution order</param>
+            <returns>Updated scenario</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.RemoveTestCase(System.Int32,System.Int32)">
+            <summary>
+            Remove a test case from a scenario.
+            </summary>
+            <param name="id">Scenario ID</param>
+            <param name="testCaseId">Test case ID to remove</param>
+            <returns>Updated scenario</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.ReorderTestCases(System.Int32,TAMP.WebApi.Controllers.ReorderTestCasesRequest)">
+            <summary>
+            Reorder test cases in a scenario.
+            </summary>
+            <param name="id">Scenario ID</param>
+            <param name="request">Ordered list of test case IDs</param>
+            <returns>Updated scenario</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.Execute(System.Int32)">
+            <summary>
+            Execute a test scenario.
+            </summary>
+            <param name="id">Scenario ID</param>
+            <returns>Scenario execution result</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.GetExecutions(System.Int32)">
+            <summary>
+            Get execution history for a scenario.
+            </summary>
+            <param name="id">Scenario ID</param>
+            <returns>List of executions</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.Activate(System.Int32)">
+            <summary>
+            Activate a scenario.
+            </summary>
+            <param name="id">Scenario ID</param>
+            <returns>Updated scenario</returns>
+        </member>
+        <member name="M:TAMP.WebApi.Controllers.TestScenariosController.Deactivate(System.Int32)">
+            <summary>
+            Deactivate a scenario.
+            </summary>
+            <param name="id">Scenario ID</param>
+            <returns>Updated scenario</returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TAMP.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:TAMP.Infrastructure.Adapters.FileSystemEvidenceCollector">
+            <summary>
+            Real implementation of IEvidenceCollector.
+            Saves screenshots to disk and logs to database.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Adapters.MockEvidenceCollector">
+            <summary>
+            MOCK implementation of IEvidenceCollector.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Adapters.MockNotificationService">
+            <summary>
+            MOCK implementation of INotificationService.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Adapters.MockTestExecutor">
+            <summary>
+            MOCK implementation of ITestExecutor.
+            This is a placeholder until Playwright executor is implemented.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Adapters.PlaywrightTestExecutor">
+            <summary>
+            Real Playwright implementation of ITestExecutor.
+            Executes browser automation using Microsoft Playwright.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Persistence.Configurations.TestCaseConfiguration">
+            <summary>
+            EF Core entity configuration for TestCase aggregate root.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Persistence.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:TAMP.Infrastructure.Persistence.Migrations.AddOpenBrowserAction">
+            <inheritdoc />
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.Migrations.AddOpenBrowserAction.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.Migrations.AddOpenBrowserAction.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.Migrations.AddOpenBrowserAction.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:TAMP.Infrastructure.Persistence.TampDbContext">
+            <summary>
+            Entity Framework DbContext for TAMP.
+            Implements persistence adapter for the hexagonal architecture.
+            </summary>
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.TampDbContext.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Override SaveChanges to dispatch domain events.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Repositories.PageObjectRepository">
+            <summary>
+            Repository for page object persistence.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Repositories.TestRepository">
+            <summary>
+            Adapter (Secondary Adapter - Output) implementing ITestRepository port.
+            Concrete implementation using Entity Framework Core.
+            </summary>
+        </member>
+    </members>
+</doc>
