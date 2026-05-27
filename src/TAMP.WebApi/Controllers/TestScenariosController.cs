@@ -81,13 +81,16 @@ public class TestScenariosController : ControllerBase
                         Steps = stc.TestCase?.Steps.OrderBy(step => step.SequenceOrder).Select(step => 
                         {
                             var stepResult = lastExecution?.StepResults.FirstOrDefault(sr => sr.TestStepId == step.Id);
+                            var screenshotEvidence = stepResult?.Evidences
+                                .FirstOrDefault(e => e.Type == TAMP.Domain.ValueObjects.EvidenceType.Screenshot);
                             return new TestStepSummary
                             {
                                 Id = step.Id,
                                 SequenceOrder = step.SequenceOrder,
                                 Description = step.Description ?? string.Empty,
                                 ActionTypeName = step.ActionType?.Name ?? "Unknown",
-                                LastExecutionStatus = stepResult?.Status.ToString()
+                                LastExecutionStatus = stepResult?.Status.ToString(),
+                                LastExecutionEvidenceBase64 = screenshotEvidence?.Base64Data
                             };
                         }).ToList() ?? new List<TestStepSummary>()
                     };
@@ -608,6 +611,7 @@ public class TestStepSummary
     public string Description { get; set; } = string.Empty;
     public string ActionTypeName { get; set; } = string.Empty;
     public string? LastExecutionStatus { get; set; }
+    public string? LastExecutionEvidenceBase64 { get; set; }
 }
 
 public class TestScenarioExecutionResponse

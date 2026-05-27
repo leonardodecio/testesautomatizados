@@ -1,6 +1,31 @@
 # TAMP - Test Automation Management Platform
 
-**Arquitetura Hexagonal | Clean Architecture | SOLID | DDD**
+## Arquitetura Hexagonal | Clean Architecture | SOLID | DDD
+
+> 🆕 **Última atualização:** 26 de Maio de 2026  
+> 🚀 **Melhorias recentes:** Testes de API, filtros avançados no dashboard, histórico paginado  
+> 📊 **Status:** 90% completo - Fase 4 de 5
+
+---
+
+## 🎯 Destaques Recentes (Maio 2026)
+
+### ✨ Novas Funcionalidades
+
+- ✅ **Drag-and-Drop para Passos** - Reordenação visual intuitiva com @dnd-kit
+- ✅ **Busca Automática em Iframes** - Eliminação de SWITCH_FRAME manual
+- ✅ **Visualização Hierárquica** - Status detalhado de cada passo nos cenários
+- ✅ **Contexto Compartilhado** - Navegador único para cenários (3x mais rápido)
+- ✅ **Testes de API** - Executor dedicado com evidência de request/response
+- ✅ **Histórico Paginado** - Endpoint dedicado com filtros avançados
+
+### 🐛 Correções Críticas
+
+- ✅ Status de execução corrigido - Mensagens contextualizadas
+- ✅ Seletores `text=` funcionando - CountAsync ao invés de WaitForAsync
+- ✅ Segundo caso de teste em cenários - Contexto preservado
+
+📖 [Veja detalhes completos das melhorias](docs/features/Maio-2026-Melhorias.md)
 
 ---
 
@@ -15,7 +40,7 @@ TAMP utiliza **Arquitetura Hexagonal** (Ports & Adapters) para garantir:
 
 ### Estrutura do Projeto
 
-```
+```text
 TAMP.sln
 ├── src/
 │   ├── TAMP.Domain/              ❤️ CORE - SEM DEPENDÊNCIAS
@@ -51,8 +76,8 @@ TAMP.sln
 │   └── TAMP.IntegrationTests/    ✅ Integration Tests
 │
 └── docs/
-    ├── wiki/                      📚 Documentação Wiki
-    └── diagrams/                  📊 Diagramas Mermaid
+    ├── wiki/                     📚 Documentação Wiki
+    └── diagrams/                 📊 Diagramas Mermaid
 ```
 
 ---
@@ -77,8 +102,7 @@ pwsh bin/Debug/net8.0/playwright.ps1 install
 
 ### Configuração do Banco de Dados
 
-1. Atualize a connection string em `src/TAMP.WebApi/appsettings.json`
-
+1. Atualize a connection string em `src/TAMP.WebApi/appsettings.json`.
 2. Execute as migrations:
 
 ```bash
@@ -94,9 +118,10 @@ dotnet run
 ```
 
 A API estará disponível em:
-- HTTP: http://localhost:5000
-- HTTPS: https://localhost:5001
-- Swagger: https://localhost:5001/swagger
+
+- HTTP: [http://localhost:5000](http://localhost:5000)
+- HTTPS: [https://localhost:5001](https://localhost:5001)
+- Swagger: [https://localhost:5001/swagger](https://localhost:5001/swagger)
 
 ---
 
@@ -164,7 +189,7 @@ Como o mundo externo interage com a aplicação:
 O que a aplicação precisa do mundo externo:
 
 - `ITestRepository` → Implementado por `TestRepository` (EF Core)
-- `ITestExecutor` → Implementado por `PlaywrightTestExecutor`
+- `ITestExecutor` → Implementado por `PlaywrightTestExecutor` e `ApiTestExecutor`
 - `IEvidenceCollector` → Implementado por `ScreenshotCollector`
 - `INotificationService` → Implementado por `SignalRNotifier`
 
@@ -206,9 +231,10 @@ dotnet ef database update PreviousMigrationName --project ../TAMP.Infrastructure
 
 ## 📚 Documentação
 
-- [Arquitetura Hexagonal Detalhada](docs/_bmad-output/planning-artifacts/hexagonal-architecture-detailed.md)
-- [Diagramas Arquiteturais](docs/_bmad-output/planning-artifacts/hexagonal-architecture-diagrams.md)
-- [Análise e Solução do Problema](docs/_bmad-output/planning-artifacts/problem-solution-2026-05-19.md)
+- [Home da documentação](docs/Home.md)
+- [Status do projeto](docs/Status-Projeto.md)
+- [Histórico de Execuções](docs/features/Historico-Execucoes.md)
+- [API Testing Roadmap](docs/features/API-Testing-Roadmap.md)
 
 ---
 
@@ -242,19 +268,23 @@ git push origin feature/add-composite-actions
 ## 📦 NuGet Packages Utilizados
 
 ### Domain
+
 - (Nenhum - sem dependências!)
 
 ### Application
+
 - FluentValidation
 - MediatR
 
 ### Infrastructure
+
 - Microsoft.EntityFrameworkCore.SqlServer
 - Microsoft.Playwright
 - Hangfire
 - CsvHelper
 
 ### WebApi
+
 - Swashbuckle.AspNetCore (Swagger)
 - Serilog.AspNetCore
 - Microsoft.AspNetCore.SignalR
@@ -263,26 +293,30 @@ git push origin feature/add-composite-actions
 
 ## 🎯 Roadmap
 
-### Fase 1: Foundation (Atual)
+### Fase 1: Foundation (Concluída)
+
 - [x] Estrutura do projeto
 - [x] Domain Layer (Entities, VOs)
-- [ ] Application Layer (Use Cases, Ports)
-- [ ] Infrastructure (Repositories, EF Core)
-- [ ] WebApi básica
+- [x] Application Layer (Use Cases, Ports)
+- [x] Infrastructure (Repositories, EF Core)
+- [x] WebApi básica
 
-### Fase 2: Core Features
-- [ ] Page Object Designer
-- [ ] Test Case Builder
-- [ ] Playwright Executor
-- [ ] Evidence Collection
+### Fase 2: Core Features (Concluída)
 
-### Fase 3: Advanced Features
-- [ ] Dashboard
-- [ ] Composite Actions
-- [ ] Test Data Manager
-- [ ] Background Jobs
+- [x] Page Object Designer
+- [x] Test Case Builder
+- [x] Playwright Executor
+- [x] Evidence Collection
 
-### Fase 4: Production Ready
+### Fase 3: Advanced Features (Concluída)
+
+- [x] Dashboard
+- [x] Cenários de Teste
+- [x] API Testing
+- [x] Histórico Avançado
+
+### Fase 4: Production Ready (Em andamento)
+
 - [ ] Authentication/Authorization
 - [ ] CI/CD Integration
 - [ ] Performance Optimization
@@ -304,5 +338,5 @@ git push origin feature/add-composite-actions
 
 ---
 
-**TAMP** - *Test Automation Management Platform*
+**TAMP** - *Test Automation Management Platform*  
 Powered by Arquitetura Hexagonal | Clean Architecture | SOLID | DDD

@@ -30,9 +30,10 @@ Esta é a documentação completa da plataforma TAMP (Test Automation Management
 TAMP é uma plataforma completa para:
 - ✅ Criação visual de casos de teste automatizados
 - 🔄 Execução de testes com Playwright
+- 🔌 Execução de testes de API (HTTP) com validações e evidências
 - 📊 Visualização de resultados e evidências
 - 🎬 Agrupamento em cenários de teste
-- 📈 Histórico completo de execuções
+- 📈 Histórico completo de execuções com filtros avançados e paginação
 
 ## 🏗️ Tecnologias
 
@@ -50,4 +51,4 @@ TAMP é uma plataforma completa para:
 
 ---
 
-**Última atualização:** 2026-05-20
+**Última atualização:** 2026-05-26

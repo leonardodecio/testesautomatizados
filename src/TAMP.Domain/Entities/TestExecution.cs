@@ -151,4 +151,18 @@ public class Evidence : Entity
             CapturedAt = DateTime.UtcNow
         };
     }
+
+    /// <summary>
+    /// Cria evidência de chamada HTTP (request + response estruturados em JSON Base64).
+    /// Usado pelo ApiTestExecutor.
+    /// </summary>
+    public static Evidence CreateApiRequest(string base64Json)
+    {
+        return new Evidence
+        {
+            Type = EvidenceType.ApiRequest,
+            Base64Data = base64Json,
+            CapturedAt = DateTime.UtcNow
+        };
+    }
 }

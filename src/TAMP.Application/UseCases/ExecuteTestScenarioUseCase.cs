@@ -1,30 +1,32 @@
 using TAMP.Application.Ports.Output;
 using TAMP.Domain.Entities;
 using TAMP.Domain.Exceptions;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace TAMP.Application.UseCases;
 
 /// <summary>
 /// Use Case: Execute a test scenario
 /// Business Rules:
-/// 1. Shares browser context between test cases
+/// 1. Shares execution context between test cases do mesmo tipo
 /// 2. Stops immediately on first failure
 /// 3. Evidence stored in individual test case executions
+/// 4. Resolve executor (UI/API) por TestCase.TestType
 /// </summary>
 public class ExecuteTestScenarioUseCase
 {
     private readonly ITestScenarioRepository _scenarioRepository;
     private readonly ITestRepository _testRepository;
-    private readonly ITestExecutor _testExecutor;
+    private readonly IServiceProvider _serviceProvider;
 
     public ExecuteTestScenarioUseCase(
         ITestScenarioRepository scenarioRepository,
         ITestRepository testRepository,
-        ITestExecutor testExecutor)
+        IServiceProvider serviceProvider)
     {
         _scenarioRepository = scenarioRepository;
         _testRepository = testRepository;
-        _testExecutor = testExecutor;
+        _serviceProvider = serviceProvider;
     }
 
     public async Task<TestScenarioExecution> ExecuteAsync(
@@ -40,11 +42,33 @@ public class ExecuteTestScenarioUseCase
 
         await _scenarioRepository.SaveAsync(scenario, cancellationToken);
 
+        object? sharedContext = null;
+        ITestExecutor? sharedExecutor = null;
+
         try
         {
-            // Execute test cases in order, sharing browser context
+            // Get ordered test cases
             var orderedTestCases = scenario.TestCases.OrderBy(tc => tc.ExecutionOrder).ToList();
 
+            if (orderedTestCases.Count == 0)
+            {
+                scenarioExecution.Complete();
+                await _scenarioRepository.SaveAsync(scenario, cancellationToken);
+                return scenarioExecution;
+            }
+
+            // Initialize shared browser context ONCE for all test cases
+            // Use headless mode from the first test case (or default to headless)
+            var firstTestCase = await _testRepository.GetByIdAsync(orderedTestCases[0].TestCaseId, cancellationToken);
+            var isHeadless = firstTestCase?.IsHeadless ?? true;
+
+            // Resolve executor pelo tipo do primeiro caso (UI ou API)
+            var firstExecutorKey = firstTestCase?.TestType == "API" ? "API" : "UI";
+            sharedExecutor = _serviceProvider.GetRequiredKeyedService<ITestExecutor>(firstExecutorKey);
+            
+            sharedContext = await sharedExecutor.InitializeSharedContextAsync(isHeadless, cancellationToken);
+
+            // Execute each test case using the SHARED context
             foreach (var scenarioTestCase in orderedTestCases)
             {
                 var testCase = await _testRepository.GetByIdAsync(scenarioTestCase.TestCaseId, cancellationToken);
@@ -56,9 +80,12 @@ public class ExecuteTestScenarioUseCase
                     return scenarioExecution;
                 }
 
-                // Execute test case with shared context
-                var testExecution = await _testExecutor.ExecuteAsync(
+                // Execute test case with shared context (browser stays open between cases)
+                var executorKey = testCase.TestType == "API" ? "API" : "UI";
+                var executor = _serviceProvider.GetRequiredKeyedService<ITestExecutor>(executorKey);
+                var testExecution = await executor.ExecuteWithSharedContextAsync(
                     testCase,
+                    sharedContext,
                     testCase.IsHeadless ? Domain.ValueObjects.ExecutionMode.Headless : Domain.ValueObjects.ExecutionMode.Headed,
                     cancellationToken);
 
@@ -86,7 +113,22 @@ public class ExecuteTestScenarioUseCase
         {
             scenarioExecution.Fail($"Scenario execution error: {ex.Message}");
             await _scenarioRepository.SaveAsync(scenario, cancellationToken);
-            return scenarioExecution; // Retorna ao invés de lançar exceção
+            return scenarioExecution;
+        }
+        finally
+        {
+            // IMPORTANT: Always cleanup shared context to close the browser/http client
+            if (sharedContext != null && sharedExecutor != null)
+            {
+                try
+                {
+                    await sharedExecutor.CleanupSharedContextAsync(sharedContext, cancellationToken);
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Error cleaning up shared context: {ex.Message}");
+                }
+            }
         }
     }
 }

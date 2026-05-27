@@ -247,6 +247,208 @@ const actionExamples: ActionExample[] = [
         json: '{"script": "document.querySelector(\'#btnOculto\').click()"}'
       }
     ]
+  },
+
+  // ─── Ações de API (IDs 14–21) ────────────────────────────────────────────
+  {
+    id: 14,
+    name: 'Requisição HTTP',
+    description: 'Executa uma chamada HTTP (GET, POST, PUT, PATCH, DELETE). A resposta fica disponível para os steps seguintes.',
+    parameters: '{"method": "GET|POST|PUT|PATCH|DELETE", "url": "https://...", "headers": {}, "body": "..."}',
+    examples: [
+      {
+        scenario: 'GET simples',
+        json: '{"method": "GET", "url": "https://api.exemplo.com/usuarios/1"}'
+      },
+      {
+        scenario: 'POST com body JSON',
+        json: '{"method": "POST", "url": "https://api.exemplo.com/login", "headers": {"Content-Type": "application/json"}, "body": "{\"email\": \"user@exemplo.com\", \"password\": \"senha123\"}"}'
+      },
+      {
+        scenario: 'GET com Authorization Bearer',
+        json: '{"method": "GET", "url": "https://api.exemplo.com/pedidos", "headers": {"Authorization": "Bearer {{token}}"}}'
+      },
+      {
+        scenario: 'PUT atualizando recurso',
+        json: '{"method": "PUT", "url": "https://api.exemplo.com/produtos/42", "headers": {"Content-Type": "application/json", "Authorization": "Bearer {{token}}"}, "body": "{\"nome\": \"Produto Atualizado\", \"preco\": 99.90}"}'
+      },
+      {
+        scenario: 'DELETE de recurso',
+        json: '{"method": "DELETE", "url": "https://api.exemplo.com/itens/7", "headers": {"Authorization": "Bearer {{token}}"}}'
+      }
+    ]
+  },
+  {
+    id: 15,
+    name: 'Verificar Status Code',
+    description: 'Valida o status HTTP da última resposta recebida.',
+    parameters: '{"expected": 200}',
+    examples: [
+      {
+        scenario: 'Verificar status 200 OK',
+        json: '{"expected": 200}'
+      },
+      {
+        scenario: 'Verificar status 201 Created',
+        json: '{"expected": 201}'
+      },
+      {
+        scenario: 'Verificar status 204 No Content',
+        json: '{"expected": 204}'
+      },
+      {
+        scenario: 'Verificar status 401 Unauthorized',
+        json: '{"expected": 401}'
+      },
+      {
+        scenario: 'Verificar status 404 Not Found',
+        json: '{"expected": 404}'
+      }
+    ]
+  },
+  {
+    id: 16,
+    name: 'Verificar Corpo da Resposta',
+    description: 'Valida um campo do body JSON da última resposta usando expressão JSONPath. Operadores: equals, contains, exists, notEmpty, greaterThan.',
+    parameters: '{"path": "$.campo", "operator": "equals", "value": "esperado"}',
+    examples: [
+      {
+        scenario: 'Verificar campo raiz igual a valor',
+        json: '{"path": "$.status", "operator": "equals", "value": "ativo"}'
+      },
+      {
+        scenario: 'Verificar campo aninhado',
+        json: '{"path": "$.data.nome", "operator": "equals", "value": "João Silva"}'
+      },
+      {
+        scenario: 'Verificar se campo contém texto',
+        json: '{"path": "$.mensagem", "operator": "contains", "value": "sucesso"}'
+      },
+      {
+        scenario: 'Verificar se campo existe na resposta',
+        json: '{"path": "$.token", "operator": "exists"}'
+      },
+      {
+        scenario: 'Verificar se campo não está vazio',
+        json: '{"path": "$.id", "operator": "notEmpty"}'
+      },
+      {
+        scenario: 'Verificar valor numérico maior que',
+        json: '{"path": "$.total", "operator": "greaterThan", "value": "0"}'
+      },
+      {
+        scenario: 'Verificar item de array',
+        json: '{"path": "$.itens[0].descricao", "operator": "equals", "value": "Produto A"}'
+      }
+    ]
+  },
+  {
+    id: 17,
+    name: 'Verificar Header',
+    description: 'Valida um header HTTP da última resposta. Operadores: equals, contains, exists.',
+    parameters: '{"header": "nome-do-header", "operator": "equals", "value": "valor"}',
+    examples: [
+      {
+        scenario: 'Verificar Content-Type JSON',
+        json: '{"header": "content-type", "operator": "contains", "value": "application/json"}'
+      },
+      {
+        scenario: 'Verificar se header existe',
+        json: '{"header": "x-request-id", "operator": "exists"}'
+      },
+      {
+        scenario: 'Verificar header de cache',
+        json: '{"header": "cache-control", "operator": "equals", "value": "no-cache"}'
+      },
+      {
+        scenario: 'Verificar header de CORS',
+        json: '{"header": "access-control-allow-origin", "operator": "equals", "value": "*"}'
+      }
+    ]
+  },
+  {
+    id: 18,
+    name: 'Extrair Valor',
+    description: 'Extrai um valor do body JSON da última resposta usando JSONPath e salva em variável de sessão para uso nos steps seguintes.',
+    parameters: '{"path": "$.campo", "variable": "nomeDaVariavel"}',
+    examples: [
+      {
+        scenario: 'Extrair token de login',
+        json: '{"path": "$.token", "variable": "token"}'
+      },
+      {
+        scenario: 'Extrair ID do recurso criado',
+        json: '{"path": "$.data.id", "variable": "usuarioId"}'
+      },
+      {
+        scenario: 'Extrair campo aninhado',
+        json: '{"path": "$.usuario.email", "variable": "emailCadastrado"}'
+      },
+      {
+        scenario: 'Extrair item de array',
+        json: '{"path": "$.pedidos[0].numero", "variable": "numeroPedido"}'
+      }
+    ]
+  },
+  {
+    id: 19,
+    name: 'Definir Variável',
+    description: 'Define uma variável de sessão com valor fixo para uso nos steps seguintes. Use {{nomeDaVariavel}} nos parâmetros para referenciar variáveis.',
+    parameters: '{"name": "nomeDaVariavel", "value": "valor"}',
+    examples: [
+      {
+        scenario: 'Definir URL base da API',
+        json: '{"name": "baseUrl", "value": "https://api.exemplo.com"}'
+      },
+      {
+        scenario: 'Definir token fixo de autenticação',
+        json: '{"name": "apiKey", "value": "chave-secreta-12345"}'
+      },
+      {
+        scenario: 'Definir ID de recurso de teste',
+        json: '{"name": "produtoId", "value": "42"}'
+      }
+    ]
+  },
+  {
+    id: 20,
+    name: 'Usar Variável',
+    description: 'Referência informativa. Para usar uma variável previamente definida ou extraída, basta inserir {{nomeDaVariavel}} em qualquer parâmetro de outro step.',
+    parameters: 'Use {{nomeDaVariavel}} dentro do parâmetro desejado',
+    examples: [
+      {
+        scenario: 'Usar token no header de requisição (no step HTTP_REQUEST)',
+        json: '{"method": "GET", "url": "https://api.exemplo.com/me", "headers": {"Authorization": "Bearer {{token}}"}}'
+      },
+      {
+        scenario: 'Usar ID extraído na URL (no step HTTP_REQUEST)',
+        json: '{"method": "GET", "url": "https://api.exemplo.com/pedidos/{{numeroPedido}}"}'
+      },
+      {
+        scenario: 'Usar URL base definida (no step HTTP_REQUEST)',
+        json: '{"method": "POST", "url": "{{baseUrl}}/usuarios", "headers": {"Content-Type": "application/json"}, "body": "{\"nome\": \"Novo Usuário\"}"}'
+      }
+    ]
+  },
+  {
+    id: 21,
+    name: 'Verificar Tempo de Resposta',
+    description: 'Valida que o tempo de resposta da última requisição não ultrapassa o limite configurado.',
+    parameters: '{"maxMs": tempo_máximo_em_ms}',
+    examples: [
+      {
+        scenario: 'Verificar resposta em até 500ms',
+        json: '{"maxMs": 500}'
+      },
+      {
+        scenario: 'Verificar resposta em até 1 segundo',
+        json: '{"maxMs": 1000}'
+      },
+      {
+        scenario: 'Verificar resposta em até 3 segundos',
+        json: '{"maxMs": 3000}'
+      }
+    ]
   }
 ]
 
@@ -322,16 +524,29 @@ export default function ActionHelpModal({ isOpen, onClose, selectedActionId }: A
           </div>
 
           {/* Footer Tips */}
-          <div className="mt-8 bg-indigo-50 border border-indigo-200 rounded-lg p-4">
-            <h4 className="font-semibold text-indigo-900 mb-2">💡 Dicas Importantes:</h4>
-            <ul className="text-sm text-indigo-800 space-y-1">
-              <li>• <strong>Seletores por ID:</strong> Use <code className="bg-white px-1 rounded">#id</code> para IDs (mais rápido e específico)</li>
-              <li>• <strong>Seletores por texto:</strong> Use <code className="bg-white px-1 rounded">text=Texto</code> para clicar em elementos pelo texto visível</li>
-              <li>• <strong>Seletores por atributo:</strong> Use <code className="bg-white px-1 rounded">[name="valor"]</code> para selecionar por qualquer atributo</li>
-              <li>• <strong>JSON válido:</strong> Use aspas duplas para propriedades e valores de texto</li>
-              <li>• <strong>Escape de barras:</strong> Use <code className="bg-white px-1 rounded">\\\\</code> em caminhos de arquivo Windows</li>
-              <li>• <strong>Tempo de espera:</strong> Use "Aguardar" após navegação ou cliques que carregam nova página</li>
-            </ul>
+          <div className="mt-8 space-y-4">
+            <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4">
+              <h4 className="font-semibold text-indigo-900 mb-2">💡 Dicas — Testes de UI:</h4>
+              <ul className="text-sm text-indigo-800 space-y-1">
+                <li>• <strong>Seletores por ID:</strong> Use <code className="bg-white px-1 rounded">#id</code> para IDs (mais rápido e específico)</li>
+                <li>• <strong>Seletores por texto:</strong> Use <code className="bg-white px-1 rounded">text=Texto</code> para clicar em elementos pelo texto visível</li>
+                <li>• <strong>Seletores por atributo:</strong> Use <code className="bg-white px-1 rounded">[name="valor"]</code> para selecionar por qualquer atributo</li>
+                <li>• <strong>JSON válido:</strong> Use aspas duplas para propriedades e valores de texto</li>
+                <li>• <strong>Escape de barras:</strong> Use <code className="bg-white px-1 rounded">\\\\</code> em caminhos de arquivo Windows</li>
+                <li>• <strong>Tempo de espera:</strong> Use "Aguardar" após navegação ou cliques que carregam nova página</li>
+              </ul>
+            </div>
+            <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4">
+              <h4 className="font-semibold text-emerald-900 mb-2">🔗 Dicas — Testes de API:</h4>
+              <ul className="text-sm text-emerald-800 space-y-1">
+                <li>• <strong>Ordem lógica:</strong> HTTP_REQUEST → ASSERT_STATUS → ASSERT_BODY (sempre nessa ordem)</li>
+                <li>• <strong>Variáveis de sessão:</strong> Use <code className="bg-white px-1 rounded">{'{{nomeDaVariavel}}'}</code> em qualquer parâmetro após EXTRACT_VALUE ou SET_VARIABLE</li>
+                <li>• <strong>JSONPath:</strong> Use <code className="bg-white px-1 rounded">$.campo</code> para raiz, <code className="bg-white px-1 rounded">$.data.id</code> para aninhado, <code className="bg-white px-1 rounded">$.itens[0].nome</code> para arrays</li>
+                <li>• <strong>Headers sensíveis:</strong> Prefira SET_VARIABLE para tokens e depois use <code className="bg-white px-1 rounded">{'{{token}}'}</code> no header</li>
+                <li>• <strong>Content-Type:</strong> Sempre inclua <code className="bg-white px-1 rounded">{'"Content-Type": "application/json"'}</code> em POST/PUT com body JSON</li>
+                <li>• <strong>Tempo de resposta:</strong> ASSERT_RESPONSE_TIME deve vir logo após o HTTP_REQUEST que deseja medir</li>
+              </ul>
+            </div>
           </div>
         </div>
 

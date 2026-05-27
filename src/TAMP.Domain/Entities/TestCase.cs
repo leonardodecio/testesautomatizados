@@ -39,6 +39,12 @@ public class TestCase : Entity
     public bool IsHeadless { get; private set; }
 
     /// <summary>
+    /// Type of test: "UI" for browser automation via Playwright, "API" for HTTP REST testing.
+    /// Default: "UI" — preserves all existing behavior.
+    /// </summary>
+    public string TestType { get; private set; } = "UI";
+
+    /// <summary>
     /// Optional test data set for data-driven testing.
     /// </summary>
     public int? TestDataSetId { get; private set; }
@@ -74,9 +80,11 @@ public class TestCase : Entity
     /// <param name="description">Description of what is being tested</param>
     /// <param name="systemId">ID of the system under test</param>
     /// <param name="isHeadless">Whether to run in headless mode (default: true)</param>
+    /// <param name="testType">Test type: 'UI' or 'API' (default: 'UI')</param>
     /// <returns>A new TestCase instance</returns>
     /// <exception cref="DomainException">When validation rules are violated</exception>
-    public static TestCase Create(string name, string description, int systemId, bool isHeadless = true)
+    public static TestCase Create(string name, string description, int systemId,
+        bool isHeadless = true, string testType = "UI")
     {
         // Validation: Name is required
         if (string.IsNullOrWhiteSpace(name))
@@ -90,6 +98,10 @@ public class TestCase : Entity
         if (systemId <= 0)
             throw new DomainException("Invalid SystemId");
 
+        var resolvedType = testType?.ToUpperInvariant() ?? "UI";
+        if (resolvedType != "UI" && resolvedType != "API")
+            throw new DomainException("TestType must be 'UI' or 'API'");
+
         return new TestCase
         {
             Name = name.Trim(),
@@ -97,6 +109,7 @@ public class TestCase : Entity
             SystemId = systemId,
             IsActive = true,
             IsHeadless = isHeadless,
+            TestType = resolvedType,
             CreatedAt = DateTime.UtcNow
         };
     }
@@ -195,6 +208,18 @@ public class TestCase : Entity
         if (isHeadless.HasValue)
             IsHeadless = isHeadless.Value;
         
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    /// <summary>
+    /// Updates the test type ("UI" or "API").
+    /// </summary>
+    public void UpdateTestType(string testType)
+    {
+        var resolved = testType?.ToUpperInvariant() ?? "UI";
+        if (resolved != "UI" && resolved != "API")
+            throw new DomainException("TestType must be 'UI' or 'API'");
+        TestType = resolved;
         UpdatedAt = DateTime.UtcNow;
     }
 

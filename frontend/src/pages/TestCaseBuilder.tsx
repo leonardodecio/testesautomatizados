@@ -11,6 +11,7 @@ import { testCaseApi, getActionTypes } from '../services/api'
 import systemApi from '../services/systemApi'
 import type { CreateTestCaseRequest, AddTestStepRequest } from '../types'
 import ActionHelpModal from '../components/ActionHelpModal'
+import ApiStepParameterForm, { isApiActionType } from '../components/ApiStepParameterForm'
 
 // Componente para item individual drag-and-drop
 function SortableStepItem({ step, index, isEditing, editFormData, actionTypes, onEdit, onSave, onCancel, onDelete, getActionTypeName, setEditFormData, setIsHelpModalOpen, setSelectedActionIdForHelp }: any) {
@@ -86,14 +87,24 @@ function SortableStepItem({ step, index, isEditing, editFormData, actionTypes, o
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Parâmetros (JSON)</label>
-            <textarea
-              value={editFormData.parameters || ''}
-              onChange={(e) => setEditFormData({ ...editFormData, parameters: e.target.value })}
-              className="input"
-              rows={3}
-              placeholder='{"key": "value"}'
-            />
+            {isApiActionType(editFormData.actionTypeId || 1) ? (
+              <ApiStepParameterForm
+                actionTypeId={editFormData.actionTypeId || 14}
+                parametersJson={editFormData.parameters || '{}'}
+                onChange={(json) => setEditFormData({ ...editFormData, parameters: json })}
+              />
+            ) : (
+              <>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Parâmetros (JSON)</label>
+                <textarea
+                  value={editFormData.parameters || ''}
+                  onChange={(e) => setEditFormData({ ...editFormData, parameters: e.target.value })}
+                  className="input"
+                  rows={3}
+                  placeholder='{"key": "value"}'
+                />
+              </>
+            )}
           </div>
 
           <div className="flex gap-2">
@@ -171,6 +182,7 @@ export default function TestCaseBuilder() {
   const [isHelpModalOpen, setIsHelpModalOpen] = useState(false)
   const [selectedActionIdForHelp, setSelectedActionIdForHelp] = useState<number | undefined>()
   const [isHeadless, setIsHeadless] = useState<boolean>(true)
+  const [testType, setTestType] = useState<'UI' | 'API'>('UI')
 
   // Configurar sensores para drag-and-drop
   const sensors = useSensors(
@@ -213,8 +225,14 @@ export default function TestCaseBuilder() {
       setSteps(existingTestCase.steps || [])
       setTestCaseId(existingTestCase.id)
       setIsHeadless(existingTestCase.isHeadless)
+      setTestType(existingTestCase.testType || 'UI')
     }
   }, [existingTestCase, setValue])
+
+  const isApiCase = testType === 'API'
+  const availableActionTypes = actionTypes.filter(at =>
+    isApiCase ? at.id >= 14 && at.id <= 21 : at.id <= 13
+  )
 
   // Debug: log steps state
   useEffect(() => {
@@ -262,7 +280,7 @@ export default function TestCaseBuilder() {
       alert('Funcionalidade de atualização ainda não implementada')
     } else {
       // Modo de criação
-      createTestCase.mutate(data)
+      createTestCase.mutate({ ...data, testType })
     }
   }
 
@@ -275,7 +293,7 @@ export default function TestCaseBuilder() {
     }
     
     const data: AddTestStepRequest = {
-      actionTypeId: 1, // OPEN_BROWSER
+      actionTypeId: isApiCase ? 14 : 1,
     }
     
     console.log('Adicionando step com dados:', data)
@@ -413,6 +431,34 @@ export default function TestCaseBuilder() {
       {!testCaseId && !isEditMode ? (
         <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-lg shadow p-6">
           <div className="space-y-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Tipo de Teste</label>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setTestType('UI')}
+                  className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
+                    testType === 'UI'
+                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      : 'bg-white text-gray-700 border-gray-300 hover:border-indigo-400'
+                  }`}
+                >
+                  🖥️ Interface (UI)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTestType('API')}
+                  className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
+                    testType === 'API'
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-white text-gray-700 border-gray-300 hover:border-emerald-400'
+                  }`}
+                >
+                  🔌 API REST
+                </button>
+              </div>
+            </div>
+
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Nome do Test Case
@@ -575,7 +621,7 @@ export default function TestCaseBuilder() {
                         index={index}
                         isEditing={editingStepId === step.id}
                         editFormData={editFormData}
-                        actionTypes={actionTypes}
+                        actionTypes={availableActionTypes}
                         onEdit={handleEditStep}
                         onSave={handleSaveStep}
                         onCancel={handleCancelEdit}

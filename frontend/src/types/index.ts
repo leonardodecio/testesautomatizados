@@ -6,6 +6,7 @@ export interface TestCase {
   systemName?: string
   isActive: boolean
   isHeadless: boolean
+  testType: 'UI' | 'API'
   createdAt: string
   updatedAt?: string
   steps: TestStep[]
@@ -87,6 +88,21 @@ export interface TestExecution {
   stepResults?: StepResult[]
 }
 
+export interface ExecutionHistoryItem {
+  id: number
+  testCaseId: number
+  testCaseName: string
+  systemName: string
+  testType: 'UI' | 'API' | string
+  status: string
+  startedAt: string
+  finishedAt?: string
+  duration: number
+  totalSteps: number
+  successfulSteps: number
+  errorMessage?: string
+}
+
 export interface StepResult {
   id: number
   testExecutionId: number
@@ -115,6 +131,7 @@ export interface Evidence {
 export const EvidenceType = {
   Screenshot: 1,
   Log: 2,
+  ApiRequest: 3,
 } as const;
 
 export type EvidenceType = typeof EvidenceType[keyof typeof EvidenceType];
@@ -133,6 +150,7 @@ export interface CreateTestCaseRequest {
   description: string
   systemId: number
   isHeadless?: boolean
+  testType?: 'UI' | 'API'
 }
 
 export interface AddTestStepRequest {
@@ -174,6 +192,7 @@ export interface TestStepSummary {
   description: string
   actionTypeName: string
   lastExecutionStatus?: string
+  lastExecutionEvidenceBase64?: string
 }
 
 export interface TestScenarioExecution {

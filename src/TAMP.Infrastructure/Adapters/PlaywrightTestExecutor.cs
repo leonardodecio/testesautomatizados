@@ -142,18 +142,25 @@ public class PlaywrightTestExecutor : ITestExecutor
             // Parse parameters
             var parameters = ParseParameters(step.Parameters);
             
-            // Helper para buscar elemento automaticamente em todos os frames
+            // Helper para buscar elemento automaticamente em todos os frames.
+            // Prioriza elementos VISÍVEIS para evitar falso positivo com elementos
+            // ocultos (ex: modais fechados, templates) que possuem o mesmo seletor.
             async Task<ILocator?> FindElementInAllFrames(string selector)
             {
                 // Primeiro tenta na página principal
                 var locator = page.Locator(selector);
                 try
                 {
+                    // Tenta primeiro apenas visíveis
+                    var visibleLocator = page.Locator(selector).Filter(new LocatorFilterOptions { HasNot = null });
+                    var visibleCount = await page.Locator(selector).And(page.Locator(":visible")).CountAsync();
+                    if (visibleCount > 0)
+                        return page.Locator(selector).And(page.Locator(":visible")).First;
+
+                    // Fallback: qualquer elemento no DOM (visível ou não)
                     var count = await locator.CountAsync();
                     if (count > 0)
-                    {
                         return locator.First;
-                    }
                 }
                 catch
                 {
@@ -168,11 +175,16 @@ public class PlaywrightTestExecutor : ITestExecutor
                     try
                     {
                         var frameLocator = frame.Locator(selector);
+
+                        // Tenta primeiro apenas visíveis no frame
+                        var visibleCount = await frame.Locator(selector).And(frame.Locator(":visible")).CountAsync();
+                        if (visibleCount > 0)
+                            return frame.Locator(selector).And(frame.Locator(":visible")).First;
+
+                        // Fallback: qualquer elemento no frame
                         var count = await frameLocator.CountAsync();
                         if (count > 0)
-                        {
                             return frameLocator.First;
-                        }
                     }
                     catch
                     {
@@ -367,5 +379,126 @@ public class PlaywrightTestExecutor : ITestExecutor
         // TODO: Get selector from Element using strategies (ID, CSS, XPath, etc.)
         // For now, require selector in parameters
         throw new InvalidOperationException("Selector is required in parameters or Element must be defined");
+    }
+
+    // === Shared Context Methods for Scenario Execution ===
+
+    public async Task<object> InitializeSharedContextAsync(bool headless, CancellationToken cancellationToken = default)
+    {
+        // Initialize Playwright
+        _playwright = await Playwright.CreateAsync();
+
+        // Launch browser
+        var launchOptions = new BrowserTypeLaunchOptions
+        {
+            Headless = headless,
+            SlowMo = !headless ? 500 : 0,
+        };
+
+        _browser = await _playwright.Chromium.LaunchAsync(launchOptions);
+        var context = await _browser.NewContextAsync(new BrowserNewContextOptions
+        {
+            ViewportSize = new ViewportSize { Width = 1920, Height = 1080 },
+            RecordVideoDir = !headless ? "videos/" : null,
+        });
+
+        var page = await context.NewPageAsync();
+
+        return page; // Return the page as the shared context
+    }
+
+    public async Task<TestExecution> ExecuteWithSharedContextAsync(
+        TestCase testCase,
+        object sharedContext,
+        ExecutionMode mode,
+        CancellationToken cancellationToken = default)
+    {
+        var page = sharedContext as IPage;
+        if (page == null)
+        {
+            throw new InvalidOperationException("Invalid shared context - expected IPage");
+        }
+
+        // Create execution
+        var execution = testCase.StartExecution(mode, "chromium");
+        execution.Start();
+
+        try
+        {
+            // Execute each step using the shared page context
+            foreach (var step in testCase.Steps.OrderBy(s => s.SequenceOrder))
+            {
+                await _notificationService.NotifyStepCompletedAsync(
+                    execution.Id, step.Id, "Running", cancellationToken);
+
+                var stepResult = await ExecuteStepAsync(step, page, cancellationToken);
+                execution.AddStepResult(stepResult);
+
+                // Capture screenshot
+                try
+                {
+                    var screenshot = await _evidenceCollector.CaptureScreenshotAsync(page, step);
+                    stepResult.AddEvidence(screenshot);
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Failed to capture screenshot for step {step.Id}: {ex.Message}");
+                }
+
+                // If step failed, stop execution
+                if (stepResult.Status == TestStatus.Failed)
+                {
+                    execution.MarkAsFailed(stepResult.ErrorMessage);
+                    await _notificationService.NotifyStepCompletedAsync(
+                        execution.Id, step.Id, "Failed", cancellationToken);
+                    break;
+                }
+
+                await _notificationService.NotifyStepCompletedAsync(
+                    execution.Id, step.Id, "Success", cancellationToken);
+            }
+
+            // Mark as success if all steps passed
+            if (execution.Status == TestStatus.Running)
+            {
+                execution.MarkAsSuccess();
+            }
+        }
+        catch (Exception ex)
+        {
+            execution.MarkAsFailed(ex.Message);
+        }
+
+        // NOTE: We do NOT close the page/browser here - that's done in CleanupSharedContextAsync
+
+        return execution;
+    }
+
+    public async Task CleanupSharedContextAsync(object sharedContext, CancellationToken cancellationToken = default)
+    {
+        var page = sharedContext as IPage;
+        
+        try
+        {
+            if (page != null)
+            {
+                await page.CloseAsync();
+            }
+
+            if (_browser != null)
+            {
+                await _browser.CloseAsync();
+                await _browser.DisposeAsync();
+            }
+
+            if (_playwright != null)
+            {
+                _playwright.Dispose();
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Error during cleanup: {ex.Message}");
+        }
     }
 }

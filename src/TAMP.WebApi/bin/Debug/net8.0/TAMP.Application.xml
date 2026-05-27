@@ -90,6 +90,34 @@
             Validates if the automation engine is ready.
             </summary>
         </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestExecutor.InitializeSharedContextAsync(System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            Initializes a shared browser context for scenario execution.
+            This allows multiple test cases to share the same browser session.
+            </summary>
+            <param name="headless">Whether to run in headless mode</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Browser context handle</returns>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestExecutor.ExecuteWithSharedContextAsync(TAMP.Domain.Entities.TestCase,System.Object,TAMP.Domain.ValueObjects.ExecutionMode,System.Threading.CancellationToken)">
+            <summary>
+            Executes a test case using an existing shared browser context.
+            Used for scenario execution where multiple test cases share the same browser session.
+            </summary>
+            <param name="testCase">Test case to execute</param>
+            <param name="sharedContext">Shared browser context from InitializeSharedContextAsync</param>
+            <param name="mode">Execution mode</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Test execution with results</returns>
+        </member>
+        <member name="M:TAMP.Application.Ports.Output.ITestExecutor.CleanupSharedContextAsync(System.Object,System.Threading.CancellationToken)">
+            <summary>
+            Cleanup and close the shared browser context.
+            Should be called after all test cases in a scenario have completed.
+            </summary>
+            <param name="sharedContext">Browser context to cleanup</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
         <member name="T:TAMP.Application.Ports.Output.ITestRepository">
             <summary>
             Port (Secondary Port - Output) for test case persistence.
@@ -170,7 +198,7 @@
             Validates input and delegates to domain entity factory methods.
             </summary>
         </member>
-        <member name="M:TAMP.Application.UseCases.CreateTestCaseUseCase.ExecuteAsync(System.String,System.String,System.Int32,System.Boolean,System.Threading.CancellationToken)">
+        <member name="M:TAMP.Application.UseCases.CreateTestCaseUseCase.ExecuteAsync(System.String,System.String,System.Int32,System.Boolean,System.String,System.Threading.CancellationToken)">
             <summary>
             Creates a new test case.
             </summary>
@@ -178,6 +206,7 @@
             <param name="description">Test case description</param>
             <param name="systemId">System ID</param>
             <param name="isHeadless">Whether to run in headless mode</param>
+            <param name="testType">Test type: 'UI' or 'API' (default: 'UI')</param>
             <param name="cancellationToken">Cancellation token</param>
             <returns>Created test case</returns>
         </member>
@@ -205,9 +234,10 @@
             <summary>
             Use Case: Execute a test scenario
             Business Rules:
-            1. Shares browser context between test cases
+            1. Shares execution context between test cases do mesmo tipo
             2. Stops immediately on first failure
             3. Evidence stored in individual test case executions
+            4. Resolve executor (UI/API) por TestCase.TestType
             </summary>
         </member>
         <member name="T:TAMP.Application.UseCases.ExecuteTestUseCase">
@@ -215,6 +245,8 @@
             Use Case: Execute a test case.
             Primary Port (Input) - Application Service following Clean Architecture.
             Orchestrates test execution using secondary ports (ITestExecutor, IEvidenceCollector, INotificationService).
+            Resolve automaticamente o executor correto (UI = Playwright, API = ApiTestExecutor)
+            com base no TestCase.TestType.
             </summary>
         </member>
         <member name="M:TAMP.Application.UseCases.ExecuteTestUseCase.ExecuteAsync(System.Int32,TAMP.Domain.ValueObjects.ExecutionMode,System.Threading.CancellationToken)">

@@ -1,3 +1,5 @@
+<!-- markdownlint-disable-file -->
+
 # 📊 Histórico de Execuções - TAMP
 
 ## 🎯 Visão Geral
@@ -318,12 +320,48 @@ WHERE StartedAt < DATEADD(day, -30, GETDATE())
 
 ## 🎯 Filtros e Buscas
 
+### Novidades (26/05/2026)
+
+- ✅ Painel de filtros **recolhível** na tela de histórico
+- ✅ Filtro por **Sistema**
+- ✅ Filtro por **Tipo de Teste** (`UI`/`API`)
+- ✅ Filtro por **Status** (`Success`, `Failed`, `Running`, `Pending`)
+- ✅ Filtro por **Período** (`De` / `Até`)
+- ✅ **Busca textual** por test case, sistema, tipo e mensagem de erro
+- ✅ **Paginação server-side** com navegação entre páginas
+- ✅ **Exportação CSV** da visão filtrada
+- ✅ **Persistência de filtros na URL** (compartilhamento e retorno à mesma visão)
+- ✅ Indicadores de total filtrado, sucessos e falhas no topo
+
+### Endpoint utilizado pela tela
+
+`GET /api/dashboard/executions`
+
+Parâmetros suportados:
+
+- `systemId`
+- `testType`
+- `status`
+- `search`
+- `startDate`
+- `endDate`
+- `page`
+- `pageSize`
+
+Resposta paginada:
+
+- `items`
+- `totalCount`
+- `totalPages`
+- `successCount`
+- `failedCount`
+
 ### Filtros Disponíveis
 
-- **Por Test Case:** Ver apenas execuções de um test case específico
-- **Por Status:** Apenas sucessos ou apenas falhas
+- **Por Sistema:** Ver apenas execuções de um sistema/aplicação
+- **Por Tipo de Teste:** UI ou API
+- **Por Status:** Sucesso, Falha, Executando, Pendente
 - **Por Data:** Intervalo de datas
-- **Por Cenário:** Execuções que fazem parte de um cenário
 
 ### Ordenação
 
@@ -334,12 +372,16 @@ WHERE StartedAt < DATEADD(day, -30, GETDATE())
 
 ---
 
-## 📤 Exportar Resultados (Futuro)
+## 📤 Exportar Resultados
 
-### Fase 4: Relatórios
+### Disponível no MVP (26/05/2026)
+
+- ✅ **CSV:** Exportação da visão atual (respeita filtros e busca)
+
+### Evoluções planejadas (próximas fases)
 
 - **PDF:** Relatório formatado com screenshots
-- **Excel:** Planilha com métricas
+- **Excel:** Planilha com métricas avançadas
 - **JSON:** Dados brutos para integrações
 - **HTML:** Página estática compartilhável
 
@@ -357,6 +399,7 @@ Configurar notificações para:
 - ⚠️ Taxa de falha acima de X%
 
 **Canais:**
+
 - Email
 - Slack
 - Teams
@@ -419,7 +462,7 @@ R: MVP atual: indefinidamente. Fase 5 terá limpeza automática configurável.
 
 **P: Posso baixar screenshots?**
 
-R: Atualmente não. Planejado para Fase 4 (export de relatórios).
+R: Atualmente, a exportação disponível é em CSV (dados tabulares). Download direto de screenshots permanece como melhoria futura.
 
 **P: Execuções em headless mode geram evidências?**
 
@@ -427,7 +470,7 @@ R: Não capturam screenshots, apenas logs e mensagens de erro.
 
 **P: Como exportar histórico para Excel?**
 
-R: Funcionalidade planejada para Fase 4.
+R: No momento, a exportação oficial é em CSV. Exportação nativa para Excel permanece no backlog de evolução.
 
 ---
 

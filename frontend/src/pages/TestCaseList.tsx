@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 import { Plus, Play, Edit, Trash2, Search, Filter, ChevronDown, ChevronRight, CheckCircle, XCircle, Clock } from 'lucide-react'
 import { testCaseApi, getActionTypes } from '../services/api'
 import type { TestCase, TestExecution, TestStep, StepResult } from '../types'
-import { ExecutionMode, TestStatus } from '../types'
+import { ExecutionMode, TestStatus, EvidenceType } from '../types'
 import ExecutionModal from '../components/ExecutionModal'
+import { openEvidenceInNewTab } from '../components/ApiEvidenceViewer'
 
 export default function TestCaseList() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -227,7 +228,16 @@ export default function TestCaseList() {
                           )}
                         </button>
                         <div>
-                          <div className="text-sm font-medium text-gray-900">{testCase.name}</div>
+                          <div className="text-sm font-medium text-gray-900 flex items-center gap-2">
+                            {testCase.name}
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                              testCase.testType === 'API'
+                                ? 'bg-emerald-100 text-emerald-700'
+                                : 'bg-indigo-100 text-indigo-700'
+                            }`}>
+                              {testCase.testType === 'API' ? 'API' : 'UI'}
+                            </span>
+                          </div>
                           <div className="text-sm text-gray-500 truncate max-w-md">{testCase.description}</div>
                         </div>
                       </div>
@@ -339,54 +349,17 @@ export default function TestCaseList() {
                                             <div key={evidence.id}>
                                               {evidence.base64Data ? (
                                                 <button
-                                                  onClick={() => {
-                                                    const w = window.open('', '_blank')
-                                                    if (w) {
-                                                      w.document.write(`
-                                                        <html>
-                                                          <head>
-                                                            <title>Screenshot - Step ${index + 1}</title>
-                                                            <style>
-                                                              body {
-                                                                margin: 0;
-                                                                padding: 20px;
-                                                                display: flex;
-                                                                justify-content: center;
-                                                                align-items: center;
-                                                                background: #1a1a1a;
-                                                                min-height: 100vh;
-                                                              }
-                                                              img {
-                                                                max-width: 100%;
-                                                                max-height: 90vh;
-                                                                width: auto;
-                                                                height: auto;
-                                                                object-fit: contain;
-                                                                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-                                                                cursor: zoom-in;
-                                                              }
-                                                              img.zoomed {
-                                                                max-width: none;
-                                                                max-height: none;
-                                                                cursor: zoom-out;
-                                                              }
-                                                            </style>
-                                                          </head>
-                                                          <body>
-                                                            <img 
-                                                              src="data:image/png;base64,${evidence.base64Data}" 
-                                                              alt="Screenshot - Step ${index + 1}"
-                                                              onclick="this.classList.toggle('zoomed')"
-                                                            />
-                                                          </body>
-                                                        </html>
-                                                      `)
-                                                      w.document.close()
-                                                    }
-                                                  }}
-                                                  className="inline-flex items-center gap-1 text-xs bg-white border border-gray-300 rounded px-2 py-1 hover:bg-gray-50"
+                                                  onClick={() => openEvidenceInNewTab(
+                                                    evidence.base64Data!,
+                                                    `Evidência - Step ${index + 1}`
+                                                  )}
+                                                  className={`inline-flex items-center gap-1 text-xs bg-white rounded px-2 py-1 ${
+                                                    evidence.type === EvidenceType.ApiRequest
+                                                      ? 'border border-emerald-300 text-emerald-700 hover:bg-emerald-50'
+                                                      : 'border border-gray-300 text-gray-700 hover:bg-gray-50'
+                                                  }`}
                                                 >
-                                                  📸 Screenshot {evidenceIndex + 1}
+                                                  {evidence.type === EvidenceType.ApiRequest ? '🔌' : '📸'} Evidência {evidenceIndex + 1}
                                                 </button>
                                               ) : null}
                                             </div>

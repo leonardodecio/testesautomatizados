@@ -1,6 +1,7 @@
 using TAMP.Application.Ports.Output;
 using TAMP.Domain.Entities;
 using TAMP.Domain.ValueObjects;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace TAMP.Application.UseCases;
 
@@ -8,22 +9,24 @@ namespace TAMP.Application.UseCases;
 /// Use Case: Execute a test case.
 /// Primary Port (Input) - Application Service following Clean Architecture.
 /// Orchestrates test execution using secondary ports (ITestExecutor, IEvidenceCollector, INotificationService).
+/// Resolve automaticamente o executor correto (UI = Playwright, API = ApiTestExecutor)
+/// com base no TestCase.TestType.
 /// </summary>
 public class ExecuteTestUseCase
 {
     private readonly ITestRepository _testRepository;
-    private readonly ITestExecutor _testExecutor;
+    private readonly IServiceProvider _serviceProvider;
     private readonly IEvidenceCollector _evidenceCollector;
     private readonly INotificationService _notificationService;
 
     public ExecuteTestUseCase(
         ITestRepository testRepository,
-        ITestExecutor testExecutor,
+        IServiceProvider serviceProvider,
         IEvidenceCollector evidenceCollector,
         INotificationService notificationService)
     {
         _testRepository = testRepository;
-        _testExecutor = testExecutor;
+        _serviceProvider = serviceProvider;
         _evidenceCollector = evidenceCollector;
         _notificationService = notificationService;
     }
@@ -59,8 +62,10 @@ public class ExecuteTestUseCase
             testCaseId,
             cancellationToken);
 
-        // 5. Execute via automation engine (Playwright)
-        var result = await _testExecutor.ExecuteAsync(testCase, mode, cancellationToken);
+        // 5. Resolve executor correto: UI -> PlaywrightTestExecutor | API -> ApiTestExecutor
+        var executorKey = testCase.TestType == "API" ? "API" : "UI";
+        var executor = _serviceProvider.GetRequiredKeyedService<ITestExecutor>(executorKey);
+        var result = await executor.ExecuteAsync(testCase, mode, cancellationToken);
 
         // 6. Save execution to database (TestCase already has execution in _executions)
         await _testRepository.SaveAsync(testCase, cancellationToken);

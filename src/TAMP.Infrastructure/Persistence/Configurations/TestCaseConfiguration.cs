@@ -33,6 +33,11 @@ public class TestCaseConfiguration : IEntityTypeConfiguration<TestCase>
             .IsRequired()
             .HasDefaultValue(true);
 
+        builder.Property(tc => tc.TestType)
+            .IsRequired()
+            .HasMaxLength(10)
+            .HasDefaultValue("UI");
+
         builder.Property(tc => tc.CreatedAt)
             .IsRequired();
 

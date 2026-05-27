@@ -327,6 +327,13 @@ namespace TAMP.Infrastructure.Persistence.Migrations
                     b.Property<int?>("TestDataSetId")
                         .HasColumnType("int");
 
+                    b.Property<string>("TestType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)")
+                        .HasDefaultValue("UI");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -623,10 +630,18 @@ namespace TAMP.Infrastructure.Persistence.Migrations
 
                             b1.HasIndex("TestExecutionId");
 
+                            b1.HasIndex("TestStepId");
+
                             b1.ToTable("StepResults", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("TestExecutionId");
+
+                            b1.HasOne("TAMP.Domain.Entities.TestStep", "TestStep")
+                                .WithMany()
+                                .HasForeignKey("TestStepId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
 
                             b1.OwnsMany("TAMP.Domain.Entities.Evidence", "Evidences", b2 =>
                                 {
@@ -664,6 +679,8 @@ namespace TAMP.Infrastructure.Persistence.Migrations
                                 });
 
                             b1.Navigation("Evidences");
+
+                            b1.Navigation("TestStep");
                         });
 
                     b.Navigation("StepResults");

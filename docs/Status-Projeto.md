@@ -1,17 +1,33 @@
+<!-- markdownlint-disable-file -->
+
 # 📊 Status do Projeto TAMP
 
-**Última atualização:** 2026-05-20
+**Última atualização:** 2026-05-26
 
 ---
 
 ## 🎯 Resumo Executivo
 
 ### Status Geral
-- **Fase Atual:** FASE 4 - Dashboard & Composite Actions 🔄 **60% CONCLUÍDA**
-- **Próxima Fase:** FASE 4 - Composite Actions (continuação) e FASE 5 - Production Ready
-- **Progresso Geral:** ~80% do planejamento total
-- **Tempo Decorrido:** ~5 semanas
-- **Previsão MVP Completo:** 2-3 semanas
+- **Fase Atual:** FASE 5 - Production Ready ▶️ **INICIADA**
+- **Fase Anterior:** FASE 4 - Dashboard & Composite Actions ✅ **100% CONCLUÍDA**
+- **Progresso Geral:** ~90% do planejamento total
+- **Tempo Decorrido:** ~6 semanas
+- **Previsão MVP Completo:** 1-2 semanas
+
+### 🆕 Implementações Recentes (Maio 2026)
+- ✅ **Drag-and-Drop para Passos de Teste**: Reordenação visual intuitiva com @dnd-kit
+- ✅ **Busca Automática em Iframes**: Eliminação de steps manuais SWITCH_FRAME
+- ✅ **Visualização de Status Hierárquica**: Ver status de cada passo nos cenários
+- ✅ **Contexto Compartilhado para Cenários**: Navegador único para múltiplos casos
+- ✅ **Correções Críticas**: Status de execução, seletores text, mensagens de erro
+- ✅ **Testes de API em produção**: Executor dedicado, ações 14–21 e evidência `ApiRequest`
+- ✅ **Dashboard avançado**: Filtros por sistema/tipo/status/período e métricas UI/API
+- ✅ **Histórico paginado**: Endpoint dedicado com paginação server-side e agregados
+- ✅ **UX compacta**: Painel recolhível de filtros no Dashboard e no Histórico
+- ✅ **Busca textual no histórico**: Pesquisa por test case, sistema, tipo e erro
+- ✅ **Exportação de histórico (CSV)**: Export da visão filtrada
+- ✅ **Persistência de filtros por rota**: Dashboard e Histórico mantêm estado na URL
 
 ---
 
@@ -94,7 +110,12 @@
 
 #### ✅ Test Case Builder (Completo)
 - [x] Interface de combos (página → elemento → ação) ✅
-- [x] Arrastar/reordenar steps (drag-and-drop) ✅
+- [x] **Drag-and-drop de passos** ✅ (**NOVO 2026-05-22**)
+  - Biblioteca @dnd-kit integrada
+  - Handle visual GripVertical
+  - Feedback em tempo real durante arraste
+  - Sincronização automática com backend
+  - Reversão em caso de erro
 - [x] Edição inline de steps ✅
 - [x] Visualização clara da sequência ✅
 - [x] Validação de test cases ✅
@@ -104,13 +125,22 @@
 - [x] Drag-and-drop de casos disponíveis para selecionados ✅
 - [x] Reordenação visual de casos ✅
 - [x] DragOverlay para melhor UX ✅
-- [x] Execução em massa de cenários ✅
-- [x] Browser context compartilhado ✅
+- [x] **Execução com contexto compartilhado** ✅ (**NOVO 2026-05-22**)
+  - Navegador único para todos os casos
+  - Estado preservado entre execuções
+  - Performance otimizada
+- [x] **Visualização hierárquica de status** ✅ (**NOVO 2026-05-22**)
+  - Expansão em dois níveis (cenário → casos → passos)
+  - Indicadores visuais por passo (✅❌⏱️⚪)
+  - Informações detalhadas de cada passo
 
 #### ✅ Execution Manager (Completo)
 - [x] Botão "Run Test" on-demand ✅
 - [x] Loading states e feedback visual ✅
-- [x] Alertas de sucesso/erro ✅
+- [x] **Mensagens contextualizadas de status** ✅ (**NOVO 2026-05-22**)
+  - Sucesso/Falha/Outros com ícones
+  - Mensagens de erro detalhadas
+  - Atualização automática de status
 - [x] Execução de cenários completos ✅
 
 #### ✅ Evidence Viewer (Completo)
@@ -118,10 +148,49 @@
 - [x] Visualização de evidências inline ✅
 - [x] Histórico de execuções ✅
 - [x] Drill-down: TestCase → Execution → Steps → Evidences ✅
+- [x] **Descrição do passo nos resultados** ✅ (**NOVO 2026-05-22**)
 
 #### ✅ FASE 2 Completa!
 - [x] Todas as funcionalidades essenciais implementadas ✅
 - SignalR e Preview são opcionais e não bloqueiam MVP
+
+### 🆕 Melhorias Críticas de Maio 2026
+
+#### ✅ UX/UI Aprimorada
+- [x] **Drag-and-Drop para Passos**
+  - Reordenação visual intuitiva (@dnd-kit)
+  - Handle GripVertical para clareza
+  - Animações suaves e feedback
+  - Sincronização automática backend
+- [x] **Visualização Hierárquica de Status**
+  - Cenário → Casos de Teste → Passos (3 níveis)
+  - Indicadores visuais por passo (✅❌⏱️⚪)
+  - Informações detalhadas em cada nível
+  - Expansão/colapso interativa
+
+#### ✅ Execução Otimizada
+- [x] **Contexto Compartilhado para Cenários**
+  - Navegador único entre casos de teste
+  - Estado preservado (login, dados, navegação)
+  - Performance ~3x melhor
+  - Cleanup garantido com `finally`
+- [x] **Busca Automática em Iframes**
+  - Detecção inteligente de elementos
+  - Eliminação de SWITCH_FRAME manual
+  - Compatibilidade com CSS/text/XPath
+  - Método `CountAsync()` confiável
+
+#### ✅ Correções Críticas
+- [x] Status de execução corrigido
+  - Verificação de `hasFailedSteps`
+  - Mensagens contextualizadas (✅❌⚠️)
+  - Retorno de execução ao invés de exceção
+- [x] Seletores `text=` funcionando
+  - CountAsync ao invés de WaitForAsync
+  - Compatibilidade universal de seletores
+- [x] Navegação property em StepResults
+  - Descrição do passo em resultados
+  - Melhor rastreabilidade
 
 ### Funcionalidades Extra Implementadas
 - ✅ **Sistema de Cenários de Teste** (planejado para depois)
@@ -194,7 +263,7 @@
 
 ---
 
-## � FASE 4: Dashboard & Composite Actions - **60% CONCLUÍDA**
+## 🎛️ FASE 4: Dashboard & Composite Actions - **100% CONCLUÍDA**
 
 ### Entregas Realizadas
 
@@ -213,8 +282,11 @@
   - Indicador de tendência
 - [x] Filtros interativos ✅
   - Filtro por sistema
+  - Filtro por tipo (`UI`/`API`)
+  - Filtro por status (Success/Failed/Running/Pending)
   - Filtro por período (data início/fim)
   - Atualização automática (30s)
+  - Painel recolhível de filtros
 - [x] Lista de últimas execuções ✅
   - Tabela com drill-down
   - Status colorido (sucesso/falha)
@@ -230,8 +302,21 @@
 - [x] API de estatísticas ✅
   - Endpoint `/api/dashboard/statistics`
   - Endpoint `/api/dashboard/systems`
-  - Filtros por sistema e data
+  - Filtros por sistema, tipo, status e data
   - Agregação de métricas
+- [x] API de histórico paginado ✅
+  - Endpoint `/api/dashboard/executions`
+  - Paginação (`page`, `pageSize`, `totalCount`, `totalPages`)
+  - Agregados (`successCount`, `failedCount`)
+- [x] Busca textual no histórico ✅
+  - Parâmetro `search` no endpoint de execuções
+  - Pesquisa em nome do test case, sistema, tipo e erro
+- [x] Exportação CSV no histórico ✅
+  - Export da visão filtrada
+  - Geração de arquivo para análise externa
+- [x] Persistência de filtros por rota ✅
+  - Query string no Dashboard
+  - Query string no Histórico de Execuções
 
 ### Próximas Entregas
 

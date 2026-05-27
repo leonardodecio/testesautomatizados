@@ -1,6 +1,8 @@
 import { X, CheckCircle, XCircle, Clock, Loader2 } from 'lucide-react'
 import type { TestExecution } from '../types'
-import { TestStatus, ExecutionMode } from '../types'
+import { TestStatus, ExecutionMode, EvidenceType } from '../types'
+import ApiEvidenceViewer, { openEvidenceInNewTab } from './ApiEvidenceViewer'
+import { Toast, useToast } from './Toast'
 
 interface ExecutionModalProps {
   isOpen: boolean
@@ -10,6 +12,8 @@ interface ExecutionModalProps {
 }
 
 export default function ExecutionModal({ isOpen, onClose, execution, isExecuting }: ExecutionModalProps) {
+  const { toasts, show, remove } = useToast()
+
   if (!isOpen) return null
 
   const getStatusColor = (status: number) => {
@@ -166,52 +170,24 @@ export default function ExecutionModal({ isOpen, onClose, execution, isExecuting
                                 <div className="flex gap-2 flex-wrap">
                                   {stepResult.evidences.map((evidence, evidenceIndex) => (
                                     <div key={evidence.id} className="relative group">
-                                      {evidence.base64Data ? (
+                                      {evidence.type === EvidenceType.ApiRequest && evidence.base64Data ? (
+                                        <div className="space-y-2">
+                                          <button
+                                            onClick={() => {
+                                              openEvidenceInNewTab(evidence.base64Data!, `API Evidence - Step ${index + 1}`)
+                                              show(`Evidência da etapa ${index + 1} aberta em nova aba`, 'info')
+                                            }}
+                                            className="inline-flex items-center gap-1 text-xs bg-white border border-emerald-300 text-emerald-700 rounded px-2 py-1 hover:bg-emerald-50"
+                                          >
+                                            🔌 API Evidence {evidenceIndex + 1}
+                                          </button>
+                                          <ApiEvidenceViewer base64Data={evidence.base64Data} compact />
+                                        </div>
+                                      ) : evidence.base64Data ? (
                                         <button
                                           onClick={() => {
-                                            const w = window.open('', '_blank')
-                                            if (w) {
-                                              w.document.write(`
-                                                <html>
-                                                  <head>
-                                                    <title>Screenshot - Step ${evidenceIndex + 1}</title>
-                                                    <style>
-                                                      body {
-                                                        margin: 0;
-                                                        padding: 20px;
-                                                        display: flex;
-                                                        justify-content: center;
-                                                        align-items: center;
-                                                        background: #1a1a1a;
-                                                        min-height: 100vh;
-                                                      }
-                                                      img {
-                                                        max-width: 100%;
-                                                        max-height: 90vh;
-                                                        width: auto;
-                                                        height: auto;
-                                                        object-fit: contain;
-                                                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-                                                        cursor: zoom-in;
-                                                      }
-                                                      img.zoomed {
-                                                        max-width: none;
-                                                        max-height: none;
-                                                        cursor: zoom-out;
-                                                      }
-                                                    </style>
-                                                  </head>
-                                                  <body>
-                                                    <img 
-                                                      src="data:image/png;base64,${evidence.base64Data}" 
-                                                      alt="Screenshot - Step ${evidenceIndex + 1}"
-                                                      onclick="this.classList.toggle('zoomed')"
-                                                    />
-                                                  </body>
-                                                </html>
-                                              `)
-                                              w.document.close()
-                                            }
+                                            openEvidenceInNewTab(evidence.base64Data!, `Screenshot - Step ${evidenceIndex + 1}`)
+                                              show(`Screenshot da etapa ${index + 1} aberto em nova aba`, 'info')
                                           }}
                                           className="inline-flex items-center gap-1 text-xs bg-white border border-gray-300 rounded px-2 py-1 hover:bg-gray-50"
                                         >
@@ -246,6 +222,16 @@ export default function ExecutionModal({ isOpen, onClose, execution, isExecuting
             </button>
           </div>
         )}
+
+        {toasts.map(toast => (
+          <Toast
+            key={toast.id}
+            message={toast.message}
+            type={toast.type}
+            duration={toast.duration}
+            onClose={() => remove(toast.id)}
+          />
+        ))}
       </div>
     </div>
   )

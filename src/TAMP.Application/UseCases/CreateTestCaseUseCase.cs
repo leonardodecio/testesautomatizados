@@ -24,6 +24,7 @@ public class CreateTestCaseUseCase
     /// <param name="description">Test case description</param>
     /// <param name="systemId">System ID</param>
     /// <param name="isHeadless">Whether to run in headless mode</param>
+    /// <param name="testType">Test type: 'UI' or 'API' (default: 'UI')</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>Created test case</returns>
     public async Task<TestCase> ExecuteAsync(
@@ -31,10 +32,11 @@ public class CreateTestCaseUseCase
         string description,
         int systemId,
         bool isHeadless = true,
+        string testType = "UI",
         CancellationToken cancellationToken = default)
     {
         // Domain validation through factory method
-        var testCase = TestCase.Create(name, description, systemId, isHeadless);
+        var testCase = TestCase.Create(name, description, systemId, isHeadless, testType);
 
         // Persist
         return await _testRepository.SaveAsync(testCase, cancellationToken);

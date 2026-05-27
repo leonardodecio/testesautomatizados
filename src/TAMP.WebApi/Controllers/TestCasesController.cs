@@ -60,7 +60,8 @@ public class TestCasesController : ControllerBase
                 request.Name,
                 request.Description,
                 request.SystemId,
-                request.IsHeadless);
+                request.IsHeadless,
+                request.TestType);
 
             return CreatedAtAction(nameof(GetById), new { id = testCase.Id }, testCase);
         }
@@ -322,7 +323,8 @@ public record CreateTestCaseRequest(
     string Name,
     string Description,
     int SystemId,
-    bool IsHeadless = true);
+    bool IsHeadless = true,
+    string TestType = "UI");
 
 /// <summary>
 /// Request DTO for updating a test case.

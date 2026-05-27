@@ -10,6 +10,7 @@ C:\TFS\TestesAutomatizados\src\TAMP.Application\obj\Debug\net8.0\TAMP.Applicatio
 C:\TFS\TestesAutomatizados\src\TAMP.Application\obj\Debug\net8.0\TAMP.Application.AssemblyInfoInputs.cache
 C:\TFS\TestesAutomatizados\src\TAMP.Application\obj\Debug\net8.0\TAMP.Application.AssemblyInfo.cs
 C:\TFS\TestesAutomatizados\src\TAMP.Application\obj\Debug\net8.0\TAMP.Application.csproj.CoreCompileInputs.cache
+C:\TFS\TestesAutomatizados\src\TAMP.Application\obj\Debug\net8.0\TAMP.Application.sourcelink.json
 C:\TFS\TestesAutomatizados\src\TAMP.Application\obj\Debug\net8.0\TAMP.App.EDFC6D01.Up2Date
 C:\TFS\TestesAutomatizados\src\TAMP.Application\obj\Debug\net8.0\TAMP.Application.dll
 C:\TFS\TestesAutomatizados\src\TAMP.Application\obj\Debug\net8.0\refint\TAMP.Application.dll

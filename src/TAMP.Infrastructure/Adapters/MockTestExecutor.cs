@@ -38,4 +38,38 @@ public class MockTestExecutor : ITestExecutor
     {
         return Task.FromResult(true);
     }
+
+    public Task<object> InitializeSharedContextAsync(bool headless, CancellationToken cancellationToken = default)
+    {
+        // Mock: return a dummy context object
+        var mockContext = new { IsHeadless = headless, SessionId = Guid.NewGuid() };
+        return Task.FromResult<object>(mockContext);
+    }
+
+    public Task<TestExecution> ExecuteWithSharedContextAsync(
+        TestCase testCase,
+        object sharedContext,
+        ExecutionMode mode,
+        CancellationToken cancellationToken = default)
+    {
+        // Mock: same as ExecuteAsync but using shared context
+        var execution = testCase.StartExecution(mode, "chromium");
+        execution.Start();
+
+        foreach (var step in testCase.Steps)
+        {
+            var stepResult = StepResult.CreateSuccess(step.Id, DateTime.UtcNow, durationMs: 100);
+            execution.AddStepResult(stepResult);
+        }
+
+        execution.MarkAsSuccess();
+
+        return Task.FromResult(execution);
+    }
+
+    public Task CleanupSharedContextAsync(object sharedContext, CancellationToken cancellationToken = default)
+    {
+        // Mock: nothing to cleanup
+        return Task.CompletedTask;
+    }
 }

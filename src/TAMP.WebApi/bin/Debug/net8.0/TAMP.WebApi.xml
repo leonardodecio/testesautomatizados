@@ -107,7 +107,7 @@
             Request DTO for creating a test case.
             </summary>
         </member>
-        <member name="M:TAMP.WebApi.Controllers.CreateTestCaseRequest.#ctor(System.String,System.String,System.Int32,System.Boolean)">
+        <member name="M:TAMP.WebApi.Controllers.CreateTestCaseRequest.#ctor(System.String,System.String,System.Int32,System.Boolean,System.String)">
             <summary>
             Request DTO for creating a test case.
             </summary>

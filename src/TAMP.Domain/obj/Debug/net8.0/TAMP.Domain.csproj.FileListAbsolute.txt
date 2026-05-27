@@ -6,6 +6,7 @@ C:\TFS\TestesAutomatizados\src\TAMP.Domain\obj\Debug\net8.0\TAMP.Domain.Generate
 C:\TFS\TestesAutomatizados\src\TAMP.Domain\obj\Debug\net8.0\TAMP.Domain.AssemblyInfoInputs.cache
 C:\TFS\TestesAutomatizados\src\TAMP.Domain\obj\Debug\net8.0\TAMP.Domain.AssemblyInfo.cs
 C:\TFS\TestesAutomatizados\src\TAMP.Domain\obj\Debug\net8.0\TAMP.Domain.csproj.CoreCompileInputs.cache
+C:\TFS\TestesAutomatizados\src\TAMP.Domain\obj\Debug\net8.0\TAMP.Domain.sourcelink.json
 C:\TFS\TestesAutomatizados\src\TAMP.Domain\obj\Debug\net8.0\TAMP.Domain.dll
 C:\TFS\TestesAutomatizados\src\TAMP.Domain\obj\Debug\net8.0\refint\TAMP.Domain.dll
 C:\TFS\TestesAutomatizados\src\TAMP.Domain\obj\Debug\net8.0\TAMP.Domain.xml

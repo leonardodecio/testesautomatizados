@@ -49,7 +49,7 @@ try
     {
         options.AddDefaultPolicy(policy =>
         {
-            policy.WithOrigins("http://localhost:3000", "http://localhost:5173") // React/Vite dev servers
+            policy.WithOrigins("http://localhost:3000", "http://localhost:5173", "http://localhost:5174") // React/Vite dev servers
                   .AllowAnyMethod()
                   .AllowAnyHeader()
                   .AllowCredentials();
@@ -65,6 +65,10 @@ try
     builder.Services.AddScoped<ITestScenarioRepository, TestScenarioRepository>();
 
     // Register Real Adapters (Production)
+    // Registros com chave: resolvidos por TestCase.TestType em ExecuteTestUseCase
+    builder.Services.AddKeyedScoped<ITestExecutor, PlaywrightTestExecutor>("UI");
+    builder.Services.AddKeyedScoped<ITestExecutor, ApiTestExecutor>("API");
+    // Registro sem chave: compatibilidade com ExecuteTestScenarioUseCase e demais pontos que injetam ITestExecutor diretamente
     builder.Services.AddScoped<ITestExecutor, PlaywrightTestExecutor>();
     builder.Services.AddScoped<IEvidenceCollector, FileSystemEvidenceCollector>();
     builder.Services.AddScoped<INotificationService, MockNotificationService>(); // TODO: Replace with SignalR

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("Application Layer - Ports (Interfaces) and Use Cases")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e1e6772025119d63a9664618677cbb40f87e7bd")]
 [assembly: System.Reflection.AssemblyProductAttribute("Test Automation Management Platform")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TAMP.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

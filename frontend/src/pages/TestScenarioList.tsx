@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { testScenarioApi } from '../services/api'
-import { Play, Plus, Edit2, Trash2, ChevronDown, ChevronRight, Check, X, Clock, Loader, ChevronUp } from 'lucide-react'
+import { Play, Plus, Edit2, Trash2, ChevronDown, ChevronRight, Check, X, Clock, Loader } from 'lucide-react'
+import { openEvidenceInNewTab } from '../components/ApiEvidenceViewer'
 
 export default function TestScenarioList() {
   const [expandedScenarios, setExpandedScenarios] = useState<Set<number>>(new Set())
@@ -293,17 +294,31 @@ export default function TestScenarioList() {
                                           </div>
                                         </div>
                                       </div>
-                                      {step.lastExecutionStatus && (
-                                        <span className={`px-2 py-0.5 rounded text-xs font-medium whitespace-nowrap ${
-                                          step.lastExecutionStatus === 'Success'
-                                            ? 'bg-green-50 text-green-700'
-                                            : step.lastExecutionStatus === 'Failed'
-                                            ? 'bg-red-50 text-red-700'
-                                            : 'bg-gray-50 text-gray-600'
-                                        }`}>
-                                          {step.lastExecutionStatus === 'Success' ? 'OK' : step.lastExecutionStatus === 'Failed' ? 'ERRO' : step.lastExecutionStatus}
-                                        </span>
-                                      )}
+                                      <div className="flex items-center gap-2 flex-shrink-0">
+                                        {step.lastExecutionEvidenceBase64 && (
+                                          <button
+                                            onClick={() => openEvidenceInNewTab(
+                                              step.lastExecutionEvidenceBase64!,
+                                              `Evidência - ${step.description || `Step ${stepIndex + 1}`}`
+                                            )}
+                                            title="Ver evidência da última execução"
+                                            className="inline-flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded px-1.5 py-0.5 border border-indigo-200"
+                                          >
+                                            📎
+                                          </button>
+                                        )}
+                                        {step.lastExecutionStatus && (
+                                          <span className={`px-2 py-0.5 rounded text-xs font-medium whitespace-nowrap ${
+                                            step.lastExecutionStatus === 'Success'
+                                              ? 'bg-green-50 text-green-700'
+                                              : step.lastExecutionStatus === 'Failed'
+                                              ? 'bg-red-50 text-red-700'
+                                              : 'bg-gray-50 text-gray-600'
+                                          }`}>
+                                            {step.lastExecutionStatus === 'Success' ? 'OK' : step.lastExecutionStatus === 'Failed' ? 'ERRO' : step.lastExecutionStatus}
+                                          </span>
+                                        )}
+                                      </div>
                                     </div>
                                   ))}
                                 </div>

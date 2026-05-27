@@ -4,6 +4,62 @@
         <name>TAMP.Infrastructure</name>
     </assembly>
     <members>
+        <member name="T:TAMP.Infrastructure.Adapters.ApiExecutionContext">
+            <summary>
+            Contexto de execução compartilhado entre steps de teste de API.
+            Análogo ao IPage do Playwright para testes de UI.
+            Carrega o HttpClient, variáveis de sessão e a última resposta HTTP recebida.
+            </summary>
+        </member>
+        <member name="P:TAMP.Infrastructure.Adapters.ApiExecutionContext.Variables">
+            <summary>
+            Variáveis de sessão extraídas de responses anteriores via EXTRACT_VALUE
+            ou definidas manualmente via SET_VARIABLE.
+            Sintaxe de substituição nos parâmetros: {{nomeDaVariavel}}
+            </summary>
+        </member>
+        <member name="P:TAMP.Infrastructure.Adapters.ApiExecutionContext.LastResponse">
+            <summary>
+            Resposta da última chamada HTTP executada (action HTTP_REQUEST).
+            Acessada pelos steps ASSERT_STATUS, ASSERT_BODY, ASSERT_HEADER,
+            EXTRACT_VALUE e ASSERT_RESPONSE_TIME.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Adapters.ApiResponse">
+            <summary>
+            Dados estruturados de uma resposta HTTP capturada durante a execução.
+            Armazenada em ApiExecutionContext.LastResponse após cada HTTP_REQUEST.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Adapters.ApiTestExecutor">
+            <summary>
+            Executor de testes de API REST.
+            Implementa ITestExecutor para casos de teste do tipo "API".
+            Análogo ao PlaywrightTestExecutor para casos do tipo "UI".
+            </summary>
+        </member>
+        <member name="M:TAMP.Infrastructure.Adapters.ApiTestExecutor.ReplaceVariables(System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            Substitui ocorrências de {{variavel}} pelo valor correspondente no dicionário de variáveis.
+            </summary>
+        </member>
+        <member name="M:TAMP.Infrastructure.Adapters.ApiTestExecutor.MaskSensitiveValues(System.String)">
+            <summary>
+            Mascara valores sensíveis em strings de body JSON.
+            Campos: password, senha, secret, token, apiKey, authorization, credential.
+            </summary>
+        </member>
+        <member name="M:TAMP.Infrastructure.Adapters.ApiTestExecutor.MaskSensitiveHeaders(System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            Mascara headers sensíveis (Authorization, X-Api-Key, etc.) para exibição em evidências.
+            </summary>
+        </member>
+        <member name="M:TAMP.Infrastructure.Adapters.ApiTestExecutor.BuildApiEvidence(TAMP.Infrastructure.Adapters.ApiResponse)">
+            <summary>
+            Gera uma Evidence do tipo ApiRequest com os dados estruturados de request/response.
+            O JSON é codificado em Base64 e armazenado no mesmo campo usado pelos screenshots.
+            </summary>
+        </member>
         <member name="T:TAMP.Infrastructure.Adapters.FileSystemEvidenceCollector">
             <summary>
             Real implementation of IEvidenceCollector.
@@ -109,6 +165,18 @@
         <member name="M:TAMP.Infrastructure.Persistence.Migrations.AddIsHeadlessColumn.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
             <inheritdoc />
         </member>
+        <member name="T:TAMP.Infrastructure.Persistence.Migrations.AddTestTypeAndApiActionTypes">
+            <inheritdoc />
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.Migrations.AddTestTypeAndApiActionTypes.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.Migrations.AddTestTypeAndApiActionTypes.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:TAMP.Infrastructure.Persistence.Migrations.AddTestTypeAndApiActionTypes.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
         <member name="T:TAMP.Infrastructure.Persistence.TampDbContext">
             <summary>
             Entity Framework DbContext for TAMP.
@@ -118,6 +186,12 @@
         <member name="M:TAMP.Infrastructure.Persistence.TampDbContext.SaveChangesAsync(System.Threading.CancellationToken)">
             <summary>
             Override SaveChanges to dispatch domain events.
+            </summary>
+        </member>
+        <member name="T:TAMP.Infrastructure.Persistence.TampDbContextFactory">
+            <summary>
+            Design-time factory for EF Core migrations.
+            Allows 'dotnet ef' commands to work without requiring a fully configured DI container.
             </summary>
         </member>
         <member name="T:TAMP.Infrastructure.Repositories.PageObjectRepository">

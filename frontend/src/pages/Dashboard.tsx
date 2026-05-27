@@ -1,30 +1,65 @@
-import { useState } from 'react';
-import { Play, Plus, TrendingUp, AlertCircle, CheckCircle, XCircle, Clock, Filter, Calendar } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Play, Plus, TrendingUp, AlertCircle, CheckCircle, XCircle, Clock, Filter, Calendar, ChevronDown, ChevronUp } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getStatistics, getSystems, type DashboardStatistics } from '../services/dashboardApi';
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line } from 'recharts';
 import { format, subDays } from 'date-fns';
 
 export default function Dashboard() {
-  const [systemFilter, setSystemFilter] = useState<number | undefined>(undefined);
+  const [urlSearchParams, setUrlSearchParams] = useSearchParams();
+  const defaultStart = format(subDays(new Date(), 30), 'yyyy-MM-dd');
+  const defaultEnd = format(new Date(), 'yyyy-MM-dd');
+
+  const initialSystemId = urlSearchParams.get('systemId');
+
+  const [filtersExpanded, setFiltersExpanded] = useState(true);
+  const [systemFilter, setSystemFilter] = useState<number | undefined>(initialSystemId ? Number(initialSystemId) : undefined);
+  const [testTypeFilter, setTestTypeFilter] = useState<string>(urlSearchParams.get('testType') || '');
+  const [statusFilter, setStatusFilter] = useState<string>(urlSearchParams.get('status') || '');
   const [dateRange, setDateRange] = useState<{ start?: string; end?: string }>({
-    start: format(subDays(new Date(), 30), 'yyyy-MM-dd'),
-    end: format(new Date(), 'yyyy-MM-dd')
+    start: urlSearchParams.get('startDate') || defaultStart,
+    end: urlSearchParams.get('endDate') || defaultEnd
   });
 
-  // Buscar sistemas para filtro
+  useEffect(() => {
+    const params = new URLSearchParams();
+
+    if (systemFilter) params.set('systemId', String(systemFilter));
+    if (testTypeFilter) params.set('testType', testTypeFilter);
+    if (statusFilter) params.set('status', statusFilter);
+    if (dateRange.start) params.set('startDate', dateRange.start);
+    if (dateRange.end) params.set('endDate', dateRange.end);
+
+    setUrlSearchParams(params, { replace: true });
+  }, [systemFilter, testTypeFilter, statusFilter, dateRange.start, dateRange.end, setUrlSearchParams]);
+
   const { data: systems } = useQuery({
     queryKey: ['systems'],
     queryFn: getSystems,
   });
 
-  // Buscar estatísticas
   const { data: stats, isLoading } = useQuery<DashboardStatistics>({
-    queryKey: ['dashboard-stats', systemFilter, dateRange.start, dateRange.end],
-    queryFn: () => getStatistics(systemFilter, dateRange.start, dateRange.end),
-    refetchInterval: 30000, // Atualiza a cada 30 segundos
+    queryKey: ['dashboard-stats', systemFilter, testTypeFilter, statusFilter, dateRange.start, dateRange.end],
+    queryFn: () => getStatistics(
+      systemFilter,
+      testTypeFilter || undefined,
+      statusFilter || undefined,
+      dateRange.start,
+      dateRange.end
+    ),
+    refetchInterval: 30000,
   });
+
+  const clearFilters = () => {
+    setSystemFilter(undefined);
+    setTestTypeFilter('');
+    setStatusFilter('');
+    setDateRange({
+      start: defaultStart,
+      end: defaultEnd
+    });
+  };
 
   if (isLoading || !stats) {
     return (
@@ -36,34 +71,50 @@ export default function Dashboard() {
   }
 
   const mainStats = [
-    { 
-      name: 'Total de Testes', 
-      value: stats.totalTests.toString(), 
-      icon: Play, 
+    {
+      name: 'Total de Testes',
+      value: stats.totalTests.toString(),
+      icon: Play,
       color: 'bg-blue-500',
       textColor: 'text-blue-600',
       bgLight: 'bg-blue-50'
     },
-    { 
-      name: 'Testes Ativos', 
-      value: stats.activeTests.toString(), 
-      icon: CheckCircle, 
+    {
+      name: 'Testes Ativos',
+      value: stats.activeTests.toString(),
+      icon: CheckCircle,
       color: 'bg-green-500',
       textColor: 'text-green-600',
       bgLight: 'bg-green-50'
     },
-    { 
-      name: 'Execuções Hoje', 
-      value: stats.executionsToday.toString(), 
-      icon: Clock, 
+    {
+      name: 'Testes UI',
+      value: stats.uiTests.toString(),
+      icon: Play,
+      color: 'bg-sky-500',
+      textColor: 'text-sky-600',
+      bgLight: 'bg-sky-50'
+    },
+    {
+      name: 'Testes API',
+      value: stats.apiTests.toString(),
+      icon: Play,
+      color: 'bg-amber-500',
+      textColor: 'text-amber-600',
+      bgLight: 'bg-amber-50'
+    },
+    {
+      name: 'Execuções Hoje',
+      value: stats.executionsToday.toString(),
+      icon: Clock,
       color: 'bg-purple-500',
       textColor: 'text-purple-600',
       bgLight: 'bg-purple-50'
     },
-    { 
-      name: 'Taxa de Sucesso', 
-      value: `${stats.successRate.toFixed(1)}%`, 
-      icon: TrendingUp, 
+    {
+      name: 'Taxa de Sucesso',
+      value: `${stats.successRate.toFixed(1)}%`,
+      icon: TrendingUp,
       color: stats.successRate >= 80 ? 'bg-green-500' : stats.successRate >= 60 ? 'bg-yellow-500' : 'bg-red-500',
       textColor: stats.successRate >= 80 ? 'text-green-600' : stats.successRate >= 60 ? 'text-yellow-600' : 'text-red-600',
       bgLight: stats.successRate >= 80 ? 'bg-green-50' : stats.successRate >= 60 ? 'bg-yellow-50' : 'bg-red-50'
@@ -104,6 +155,34 @@ export default function Dashboard() {
           </div>
 
           <div className="flex items-center gap-2">
+            <label className="text-sm text-gray-600">Tipo:</label>
+            <select
+              value={testTypeFilter}
+              onChange={(e) => setTestTypeFilter(e.target.value)}
+              className="border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="">Todos</option>
+              <option value="UI">UI</option>
+              <option value="API">API</option>
+            </select>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <label className="text-sm text-gray-600">Status:</label>
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="">Todos</option>
+              <option value="Success">Sucesso</option>
+              <option value="Failed">Falha</option>
+              <option value="Running">Executando</option>
+              <option value="Pending">Pendente</option>
+            </select>
+          </div>
+
+          <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-gray-500" />
             <label className="text-sm text-gray-600">De:</label>
             <input
@@ -120,6 +199,14 @@ export default function Dashboard() {
               className="border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
+
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="inline-flex items-center gap-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            Limpar filtros
+          </button>
         </div>
       </div>
 
@@ -147,6 +234,45 @@ export default function Dashboard() {
           );
         })}
       </div>
+
+      {/* Resumo por tipo */}
+      {stats.testTypeStatistics.length > 0 && (
+        <div className="bg-white rounded-lg shadow border border-gray-200 p-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            Distribuição por Tipo de Teste
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {stats.testTypeStatistics.map((typeStat) => (
+              <div key={typeStat.testType} className="rounded-lg border border-gray-200 p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="font-medium text-gray-900">{typeStat.testType}</h3>
+                  <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    {typeStat.testType}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-3 text-sm">
+                  <div>
+                    <p className="text-gray-500">Testes</p>
+                    <p className="font-semibold text-gray-900">{typeStat.totalTests}</p>
+                  </div>
+                  <div>
+                    <p className="text-gray-500">Execuções</p>
+                    <p className="font-semibold text-gray-900">{typeStat.totalExecutions}</p>
+                  </div>
+                  <div>
+                    <p className="text-gray-500">Sucessos</p>
+                    <p className="font-semibold text-green-600">{typeStat.successExecutions}</p>
+                  </div>
+                  <div>
+                    <p className="text-gray-500">Falhas</p>
+                    <p className="font-semibold text-red-600">{typeStat.failedExecutions}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Gráficos */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -213,6 +339,9 @@ export default function Dashboard() {
                   Test Case
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Tipo
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Status
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -231,6 +360,11 @@ export default function Dashboard() {
                 <tr key={execution.id} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                     {execution.testCaseName}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${execution.testType === 'API' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}`}>
+                      {execution.testType}
+                    </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     {execution.status === 'Success' ? (

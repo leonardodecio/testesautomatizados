@@ -99,6 +99,14 @@ export const getActionTypes = async (): Promise<ActionType[]> => {
     { id: 11, code: 'UPLOAD_FILE', name: 'Enviar Arquivo', description: 'Faz upload de arquivo' },
     { id: 12, code: 'SWITCH_FRAME', name: 'Trocar Frame', description: 'Muda para um iframe' },
     { id: 13, code: 'CUSTOM', name: 'Script Customizado', description: 'Executa código C# personalizado' },
+    { id: 14, code: 'HTTP_REQUEST', name: 'Requisição HTTP', description: 'Executa uma chamada HTTP (GET, POST, PUT, PATCH, DELETE)' },
+    { id: 15, code: 'ASSERT_STATUS', name: 'Verificar Status Code', description: 'Valida o status code da última resposta HTTP' },
+    { id: 16, code: 'ASSERT_BODY', name: 'Verificar Corpo da Resposta', description: 'Valida o body JSON da resposta usando JSONPath' },
+    { id: 17, code: 'ASSERT_HEADER', name: 'Verificar Header', description: 'Valida headers da última resposta HTTP' },
+    { id: 18, code: 'EXTRACT_VALUE', name: 'Extrair Valor', description: 'Extrai valor da resposta e salva em variável de sessão' },
+    { id: 19, code: 'SET_VARIABLE', name: 'Definir Variável', description: 'Define valor de variável para uso nos próximos steps' },
+    { id: 20, code: 'USE_VARIABLE', name: 'Usar Variável', description: 'Usa variáveis no formato {{nomeDaVariavel}}' },
+    { id: 21, code: 'ASSERT_RESPONSE_TIME', name: 'Verificar Tempo de Resposta', description: 'Valida o tempo máximo de resposta em ms' },
   ]
   
   return actionTypesCache
